@@ -46,7 +46,7 @@ h1 em,h2 em{font-style:italic}
 section{padding:5.5rem 0}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visible{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.arte-freedom .brilho{animation:none;opacity:0}}
 .logo-wave{overflow:visible}
 .wave-a,.wave-b{stroke-linecap:round}
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.9rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
@@ -127,7 +127,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 .vs-mock{margin:1.3rem 0;padding:1.4rem;border-radius:14px;text-align:center}
 .vs-generica .vs-mock{background:transparent;border:1px solid var(--cream-border)}
 .vs-img{padding:0;overflow:hidden;aspect-ratio:1}
-.vs-img img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.7) contrast(.96) brightness(.98)}
+.vs-img img{display:block;width:100%;height:100%;object-fit:cover}
 .arte-freedom{position:relative;overflow:hidden;aspect-ratio:1;margin:1.3rem 0;border-radius:14px;background:var(--cream);color:var(--dark);container-type:inline-size;border:1px solid rgba(243,239,230,.2);box-shadow:0 18px 42px rgba(0,0,0,.38)}
 .arte-textura{position:absolute;inset:0;width:100%;height:100%}
 .arte-conteudo{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%}
@@ -135,6 +135,13 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 .arte-titulo{font-family:var(--serif);font-style:italic;font-weight:500;font-size:12.5cqw;line-height:1.12}
 .arte-linha{width:38%;color:var(--dark);margin:6cqw 0 5cqw}
 .arte-sub{font-size:5cqw;font-weight:400;color:#2A2823}
+.arte-simbolo,.arte-linha{overflow:visible}
+/* Brilho discreto: um fio de luz quente percorre a onda uma vez por ciclo de 7s
+   (símbolo do topo primeiro, linha de baixo depois), com pausa entre as passagens */
+.arte-freedom .brilho{fill:none;stroke-dasharray:9 100;stroke-dashoffset:9;opacity:0;filter:drop-shadow(0 0 2.5px rgba(180,154,106,.65));animation:brilho-onda 7s ease-in-out infinite;pointer-events:none}
+.arte-freedom .brilho-simbolo{stroke-opacity:.55;animation-delay:-3.5s}
+.arte-freedom .brilho-simbolo-b{animation-delay:-3.15s}
+@keyframes brilho-onda{0%,55%{stroke-dashoffset:9;opacity:0}62%{opacity:.95}92%{stroke-dashoffset:-100;opacity:.95}100%{stroke-dashoffset:-100;opacity:0}}
 .vs-card blockquote{font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.4}
 .vs-card .fecho{margin-top:auto;padding-top:.9rem;opacity:.75;font-size:.95rem}
 @media(min-width:820px){.versus{grid-template-columns:1fr 1fr}}
@@ -234,7 +241,7 @@ section[id]{scroll-margin-top:84px}
       </div>
       <div class="versus">
         <article class="vs-card vs-generica reveal">
-          <div class="vs-mock vs-img"><img src="arte-generica-ia.jpg" alt="Arte genérica feita com IA: robô neon, SUPER PROMOÇÃO, CHAME AGORA" loading="lazy" decoding="async" width="800" height="800"></div>
+          <div class="vs-mock vs-img"><img src="arte-generica-ia.jpg" alt="Logo Freedom em 3D dourado sobre preto, arte genérica gerada por IA" loading="lazy" decoding="async" width="800" height="800"></div>
           <p class="tag">Arte solta feita só com IA</p>
           <blockquote>“Bonito, mas não parece com a sua marca.”</blockquote>
           <p class="fecho">Marcas comuns seguem tendências.</p>
@@ -243,9 +250,9 @@ section[id]{scroll-margin-top:84px}
           <div class="arte-freedom" role="img" aria-label="Arte da Freedom: Liberdade para focar. Estratégia para crescer.">
             <svg class="arte-textura" viewBox="0 0 400 400" preserveAspectRatio="none" fill="none" aria-hidden="true"><g stroke="#161513" stroke-width="1.2" opacity=".05"><path d="M-10 45 C 70 25, 140 65, 220 45 S 360 25, 410 45"/><path d="M-10 115 C 80 95, 150 135, 230 115 S 350 95, 410 115"/><path d="M-10 185 C 60 165, 150 205, 220 185 S 360 165, 410 185"/><path d="M-10 255 C 80 235, 140 275, 230 255 S 350 235, 410 255"/><path d="M-10 325 C 70 305, 150 345, 220 325 S 360 305, 410 325"/><path d="M-10 385 C 80 365, 150 405, 230 385 S 350 365, 410 385"/></g></svg>
             <div class="arte-conteudo" aria-hidden="true">
-              <svg class="arte-simbolo" viewBox="0 0 120 40" fill="none"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>
+              <svg class="arte-simbolo" viewBox="0 0 120 40" fill="none"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/><path class="wave-a brilho brilho-simbolo" pathLength="100" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="#B49A6A" stroke-width="2.2"/><path class="wave-b brilho brilho-simbolo brilho-simbolo-b" pathLength="100" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="#B49A6A" stroke-width="2.2"/></svg>
               <p class="arte-titulo">Liberdade<br>para focar.</p>
-              <svg class="arte-linha" viewBox="0 0 120 28" fill="none"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="1.6"/></svg>
+              <svg class="arte-linha" viewBox="0 0 120 28" fill="none"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="1.6"/><path class="wave-a brilho" pathLength="100" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="#B49A6A" stroke-width="2.4"/></svg>
               <p class="arte-sub">Estratégia para crescer.</p>
             </div>
           </div>
