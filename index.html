@@ -28,12 +28,9 @@ h1 em,h2 em{font-style:italic}
 section{padding:5.5rem 0}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visible{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.logo-wave .wave-a,.logo-wave .wave-b{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
 .logo-wave{overflow:visible}
-.logo-wave .wave-a{animation:wave-a 3.2s ease-in-out infinite}
-.logo-wave .wave-b{animation:wave-b 3.2s ease-in-out infinite}
-@keyframes wave-a{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
-@keyframes wave-b{0%,100%{transform:translateY(0)}50%{transform:translateY(2.5px)}}
+.wave-a,.wave-b{stroke-linecap:round}
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.9rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .btn-cream{background:var(--cream);color:var(--dark);border-color:var(--cream-2)}
 .btn-cream:hover,.btn-cream:active{background:var(--cream-2);color:var(--dark)}
@@ -63,7 +60,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 .menu-toggle:checked ~ .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .menu-toggle:focus-visible ~ .burger{outline:2px solid var(--sand);outline-offset:2px}
 .mobile-menu{display:none;flex-direction:column;gap:.4rem;padding:0 0 1.4rem;width:100%}
-.mobile-menu a{padding:.7rem 0;border-top:1px solid rgba(243,239,230,.08);color:var(--cream)}
+.mobile-menu a:not(.btn){padding:.7rem 0;border-top:1px solid rgba(243,239,230,.08);color:var(--cream)}
 .mobile-menu .btn{justify-content:center;margin-top:.8rem}
 .menu-toggle:checked ~ .mobile-menu{display:flex}
 @media(min-width:820px){.nav-links{display:flex}.nav-cta{display:inline-flex}.burger{display:none}.mobile-menu{display:none!important}}
@@ -205,7 +202,7 @@ footer{border-top:1px solid var(--dark-border);padding:2.2rem 0;color:var(--mute
           <p class="fecho">Marcas comuns seguem tendências.</p>
         </article>
         <article class="vs-card vs-freedom reveal">
-          <div class="vs-mock"><svg class="logo-wave" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>Freedom</div>
+          <div class="vs-mock vs-img"><img src="arte-freedom.jpg" alt="Arte da Freedom: Liberdade para focar. Estratégia para crescer." loading="lazy" width="307" height="323"></div>
           <p class="tag">Direção Estratégica Freedom</p>
           <blockquote>“Reconhecível em 1 segundo. Feito para posicionar.”</blockquote>
           <p class="fecho">Marcas fortes constroem identidade.</p>
@@ -240,6 +237,37 @@ footer{border-top:1px solid var(--dark-border);padding:2.2rem 0;color:var(--mute
       entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target);}});
     },{threshold:.12});
     els.forEach(function(e){io.observe(e)});
+  }
+  /* Onda do logotipo: path senoidal viajante via rAF (30fps, pausa com a aba oculta) */
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var waves=[].map.call(document.querySelectorAll('.wave-a,.wave-b'),function(el){
+      var a=el.classList.contains('wave-a');
+      return {el:el,cy:a?14:27,amp:a?5.2:4.6,phase:a?0:.85};
+    });
+    var last=0;
+    var drawWave=function(now){
+      requestAnimationFrame(drawWave);
+      if(now-last<33)return; /* ~30fps: suave p/ onda lenta, leve na bateria */
+      last=now;
+      var t=now/1000*(Math.PI*2/7); /* um ciclo completo a cada 7s */
+      waves.forEach(function(w){
+        var pts=[],i,x,u,env;
+        for(i=0;i<=16;i++){
+          x=2+i*7.25; u=(x-2)/116;
+          env=.3+.7*Math.sin(Math.PI*u); /* pontas mais quietas, miolo flui */
+          pts.push([x,w.cy-w.amp*env*Math.sin(u*Math.PI*2-t+w.phase)]);
+        }
+        var d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+        for(i=0;i<16;i++){
+          var p0=pts[Math.max(i-1,0)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(i+2,16)];
+          d+=' C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+' '+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)
+            +','+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+' '+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)
+            +','+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
+        }
+        w.el.setAttribute('d',d);
+      });
+    };
+    requestAnimationFrame(drawWave);
   }
   var toggle=document.getElementById('menu-toggle');
   document.querySelectorAll('.mobile-menu a').forEach(function(a){
