@@ -131,8 +131,8 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 .arte-freedom{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;margin:1.3rem 0;border-radius:14px;background:var(--cream);color:var(--dark);container-type:inline-size;border:1px solid rgba(243,239,230,.2);box-shadow:0 18px 42px rgba(0,0,0,.38)}
 /* Reflexo glass: faixa diagonal de luz atravessa o fundo uma vez por ciclo de 11s,
    atrás do conteúdo, com pausa longa entre as passagens */
-.arte-freedom::before{content:"";position:absolute;z-index:0;top:-35%;left:0;width:38%;height:170%;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.10) 28%,rgba(255,255,255,.48) 50%,rgba(180,154,106,.16) 72%,transparent);filter:blur(18px);transform:translateX(-180%) rotate(18deg);animation:glass-freedom 11s ease-in-out infinite}
-@keyframes glass-freedom{0%{transform:translateX(-180%) rotate(18deg);opacity:0}8%{opacity:.75}34%,100%{transform:translateX(360%) rotate(18deg);opacity:0}}
+.arte-freedom::before{content:"";position:absolute;z-index:0;top:-35%;left:0;width:44%;height:170%;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14) 28%,rgba(255,252,244,.56) 50%,rgba(196,160,96,.24) 72%,transparent);filter:blur(16px);transform:translateX(-160%) rotate(18deg);animation:glass-freedom 9s ease-in-out infinite}
+@keyframes glass-freedom{0%{transform:translateX(-160%) rotate(18deg);opacity:0}10%{opacity:.92}38%,100%{transform:translateX(320%) rotate(18deg);opacity:0}}
 .arte-textura{position:absolute;z-index:0;inset:0;width:100%;height:100%}
 .arte-conteudo{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%}
 .arte-simbolo{width:19%;color:var(--dark);margin-bottom:10cqw}
