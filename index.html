@@ -46,7 +46,7 @@ h1 em,h2 em{font-style:italic}
 section{padding:5.5rem 0}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visible{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.arte-freedom .brilho{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.arte-freedom .brilho{animation:none;opacity:0}.arte-freedom::before{animation:none;opacity:0}}
 .logo-wave{overflow:visible}
 .wave-a,.wave-b{stroke-linecap:round}
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.9rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
@@ -128,9 +128,13 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 .vs-generica .vs-mock{background:transparent;border:1px solid var(--cream-border)}
 .vs-img{padding:0;overflow:hidden;aspect-ratio:1}
 .vs-img img{display:block;width:100%;height:100%;object-fit:cover}
-.arte-freedom{position:relative;overflow:hidden;aspect-ratio:1;margin:1.3rem 0;border-radius:14px;background:var(--cream);color:var(--dark);container-type:inline-size;border:1px solid rgba(243,239,230,.2);box-shadow:0 18px 42px rgba(0,0,0,.38)}
-.arte-textura{position:absolute;inset:0;width:100%;height:100%}
-.arte-conteudo{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%}
+.arte-freedom{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;margin:1.3rem 0;border-radius:14px;background:var(--cream);color:var(--dark);container-type:inline-size;border:1px solid rgba(243,239,230,.2);box-shadow:0 18px 42px rgba(0,0,0,.38)}
+/* Reflexo glass: faixa diagonal de luz atravessa o fundo uma vez por ciclo de 11s,
+   atrás do conteúdo, com pausa longa entre as passagens */
+.arte-freedom::before{content:"";position:absolute;z-index:0;top:-35%;left:0;width:38%;height:170%;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.10) 28%,rgba(255,255,255,.48) 50%,rgba(180,154,106,.16) 72%,transparent);filter:blur(18px);transform:translateX(-180%) rotate(18deg);animation:glass-freedom 11s ease-in-out infinite}
+@keyframes glass-freedom{0%{transform:translateX(-180%) rotate(18deg);opacity:0}8%{opacity:.75}34%,100%{transform:translateX(360%) rotate(18deg);opacity:0}}
+.arte-textura{position:absolute;z-index:0;inset:0;width:100%;height:100%}
+.arte-conteudo{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%}
 .arte-simbolo{width:19%;color:var(--dark);margin-bottom:10cqw}
 .arte-titulo{font-family:var(--serif);font-style:italic;font-weight:500;font-size:12.5cqw;line-height:1.12}
 .arte-linha{width:38%;color:var(--dark);margin:6cqw 0 5cqw}
