@@ -1,760 +1,263 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Freedom — Comunicação &amp; Marketing</title>
-    <meta name="description" content="Liberdade para seu negócio. Estratégia para crescer. Comunicação e marketing estratégico para marcas que buscam posicionamento de alto padrão.">
-
-    <!-- Google Fonts: Playfair Display (Editorial Serif Italic) & Plus Jakarta Sans (Clean Modern Sans) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Tailwind Configuration: Freedom Brand Palette -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        freedom: {
-                            dark: '#161513',
-                            darkElevated: '#1F1E1B',
-                            darkBorder: '#2E2C28',
-                            cream: '#F3EFE6',
-                            creamElevated: '#EAE4D7',
-                            creamBorder: '#D8D1C2',
-                            muted: '#8A867C',
-                            sand: '#C7C0B2',
-                        }
-                    },
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-                    },
-                    letterSpacing: {
-                        editorial: '0.2em',
-                        widestPlus: '0.28em',
-                    }
-                }
-            }
-        }
-    </script>
-
-    <!-- Dedicated Style Block: Armored Button Contrast, Rotating Hamburger & Scroll-Snap Carousel -->
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: #161513;
-            color: #F3EFE6;
-            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* =================================================================
-           1. ARMORED BUTTON CONTRAST RULES
-           High-specificity rules guaranteeing text NEVER disappears.
-        ================================================================= */
-        .btn-dark-primary {
-            background-color: #F3EFE6 !important;
-            color: #161513 !important;
-            border: 1px solid #F3EFE6 !important;
-            border-radius: 9999px;
-            transition: background-color 0.28s ease, color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-            text-decoration: none;
-        }
-        .btn-dark-primary:hover,
-        .btn-dark-primary:focus,
-        .btn-dark-primary:active {
-            background-color: #FFFFFF !important;
-            color: #161513 !important;
-            border-color: #FFFFFF !important;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
-            outline: none;
-        }
-
-        .btn-dark-outline {
-            background-color: transparent !important;
-            color: #F3EFE6 !important;
-            border: 1px solid #F3EFE6 !important;
-            border-radius: 9999px;
-            transition: background-color 0.28s ease, color 0.28s ease, transform 0.28s ease;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-            text-decoration: none;
-        }
-        .btn-dark-outline:hover,
-        .btn-dark-outline:focus,
-        .btn-dark-outline:active {
-            background-color: #F3EFE6 !important;
-            color: #161513 !important;
-            border-color: #F3EFE6 !important;
-            transform: translateY(-2px);
-            outline: none;
-        }
-
-        .btn-cream-primary {
-            background-color: #161513 !important;
-            color: #F3EFE6 !important;
-            border: 1px solid #161513 !important;
-            border-radius: 9999px;
-            transition: background-color 0.28s ease, color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-            text-decoration: none;
-        }
-        .btn-cream-primary:hover,
-        .btn-cream-primary:focus,
-        .btn-cream-primary:active {
-            background-color: #2C2A26 !important;
-            color: #F3EFE6 !important;
-            border-color: #2C2A26 !important;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(22, 21, 19, 0.2);
-            outline: none;
-        }
-
-        .btn-cream-outline {
-            background-color: transparent !important;
-            color: #161513 !important;
-            border: 1px solid #161513 !important;
-            border-radius: 9999px;
-            transition: background-color 0.28s ease, color 0.28s ease, transform 0.28s ease;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-            text-decoration: none;
-        }
-        .btn-cream-outline:hover,
-        .btn-cream-outline:focus,
-        .btn-cream-outline:active {
-            background-color: #161513 !important;
-            color: #F3EFE6 !important;
-            border-color: #161513 !important;
-            transform: translateY(-2px);
-            outline: none;
-        }
-
-        .nav-link {
-            color: #C7C0B2;
-            transition: color 0.25s ease;
-        }
-        .nav-link:hover,
-        .nav-link:focus-visible {
-            color: #F3EFE6;
-            outline: none;
-        }
-
-        /* Floating WhatsApp Button */
-        .whatsapp-float {
-            background-color: #F3EFE6 !important;
-            color: #161513 !important;
-            border: 1px solid #D8D1C2 !important;
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
-            transition: background-color 0.28s ease, color 0.28s ease, transform 0.28s ease;
-        }
-        .whatsapp-float:hover,
-        .whatsapp-float:focus,
-        .whatsapp-float:active {
-            background-color: #FFFFFF !important;
-            color: #161513 !important;
-            transform: translateY(-3px) scale(1.04);
-            outline: none;
-        }
-
-        /* =================================================================
-           2. ROTATING CSS HAMBURGER MENU (3 spans, 180deg spin -> X)
-        ================================================================= */
-        .hamburger-btn {
-            width: 30px;
-            height: 22px;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            background: transparent;
-            border: none;
-            padding: 0;
-            cursor: pointer;
-            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-        }
-        .hamburger-btn.is-active {
-            transform: rotate(180deg);
-        }
-        .hamburger-btn span {
-            display: block;
-            width: 100%;
-            height: 1.5px;
-            background-color: #F3EFE6;
-            border-radius: 2px;
-            transform-origin: center;
-            transition: transform 0.35s ease, opacity 0.25s ease;
-        }
-        .hamburger-btn.is-active span:nth-child(1) {
-            transform: translateY(10.25px) rotate(45deg);
-        }
-        .hamburger-btn.is-active span:nth-child(2) {
-            opacity: 0;
-            transform: scaleX(0);
-        }
-        .hamburger-btn.is-active span:nth-child(3) {
-            transform: translateY(-10.25px) rotate(-45deg);
-        }
-
-        /* Mobile Drawer Slide-Down */
-        .mobile-drawer {
-            max-height: 0;
-            opacity: 0;
-            overflow: hidden;
-            transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, margin-top 0.3s ease;
-        }
-        .mobile-drawer.is-open {
-            max-height: 360px;
-            opacity: 1;
-            margin-top: 1rem;
-        }
-
-        /* Glassmorphism navbar on scroll */
-        .nav-scrolled {
-            background-color: rgba(22, 21, 19, 0.88);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(199, 192, 178, 0.14);
-            padding-top: 0.85rem;
-            padding-bottom: 0.85rem;
-        }
-
-        /* =================================================================
-           3. SERVICES: MOBILE HORIZONTAL SCROLL-SNAP / DESKTOP 2x2 GRID
-        ================================================================= */
-        .services-track {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            gap: 1.25rem;
-            padding-bottom: 1rem;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-        }
-        .services-track::-webkit-scrollbar {
-            display: none;
-        }
-        .service-card-snap {
-            flex: 0 0 86%;
-            scroll-snap-align: center;
-        }
-        @media (min-width: 768px) {
-            .services-track {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 2rem;
-                overflow-x: visible;
-                scroll-snap-type: none;
-                padding-bottom: 0;
-            }
-            .service-card-snap {
-                flex: initial;
-                scroll-snap-align: unset;
-            }
-        }
-
-        /* Subtle organic wave animation */
-        @keyframes waveDrift {
-            0%, 100% { transform: translateX(0) translateY(0); }
-            50% { transform: translateX(-16px) translateY(6px); }
-        }
-        .animate-wave-slow { animation: waveDrift 14s ease-in-out infinite; }
-        .animate-wave-slower { animation: waveDrift 20s ease-in-out infinite reverse; }
-
-        /* Scroll Reveal Animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: opacity, transform;
-        }
-        .reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .animate-wave-slow, .animate-wave-slower { animation: none; }
-            .reveal { opacity: 1; transform: none; transition: none; }
-            .hamburger-btn, .hamburger-btn span, .mobile-drawer { transition: none; }
-            .btn-dark-primary:hover, .btn-dark-outline:hover,
-            .btn-cream-primary:hover, .btn-cream-outline:hover,
-            .whatsapp-float:hover { transform: none; }
-        }
-
-        /* Subtle custom scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #161513; }
-        ::-webkit-scrollbar-thumb { background: #3A3832; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #8A867C; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freedom — Comunicação &amp; Marketing</title>
+<meta name="description" content="Liberdade para seu negócio. Estratégia para crescer. Comunicação e marketing estratégico para marcas que buscam posicionamento de alto padrão.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dark:#161513; --dark-2:#1F1E1B; --dark-border:#2E2C28;
+  --cream:#F3EFE6; --cream-2:#EAE4D7; --cream-border:#D8D1C2;
+  --muted:#8A867C; --sand:#C7C0B2;
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--dark);color:var(--cream);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 3rem);margin-inline:auto}
+.eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
+h1 em,h2 em{font-style:italic}
+section{padding:5.5rem 0}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.9rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn-cream{background:var(--cream);color:var(--dark)}
+.btn-cream:hover,.btn-cream:focus-visible,.btn-cream:active{background:var(--cream-2);color:var(--dark);outline:2px solid var(--sand);outline-offset:2px}
+.btn-dark{background:var(--dark);color:var(--cream)}
+.btn-dark:hover,.btn-dark:focus-visible,.btn-dark:active{background:var(--dark-2);color:var(--cream);outline:2px solid var(--muted);outline-offset:2px}
+.btn-ghost{background:transparent;color:var(--cream);border-color:var(--dark-border)}
+.btn-ghost:hover,.btn-ghost:focus-visible,.btn-ghost:active{background:var(--dark-2);color:var(--cream);outline:2px solid var(--sand);outline-offset:2px}
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(243,239,230,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand svg{width:44px;height:auto;color:var(--cream)}
+.brand-name{font-family:var(--serif);font-size:1.35rem;line-height:1}
+.brand-sub{font-size:.55rem;letter-spacing:.28em;text-transform:uppercase;color:var(--sand)}
+.nav-links{display:none;gap:2rem;font-size:.92rem}
+.nav-links a{color:var(--sand);transition:color .2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--cream)}
+.nav-cta{display:none;padding:.6rem 1.4rem;font-size:.88rem}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.burger{display:flex;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;padding:10px;cursor:pointer;transition:transform .45s ease}
+.burger span{display:block;height:2px;background:var(--cream);border-radius:2px;transition:transform .35s ease,opacity .25s ease}
+.menu-toggle:checked ~ .burger{transform:rotate(180deg)}
+.menu-toggle:checked ~ .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu-toggle:checked ~ .burger span:nth-child(2){opacity:0}
+.menu-toggle:checked ~ .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.menu-toggle:focus-visible ~ .burger{outline:2px solid var(--sand);outline-offset:2px}
+.mobile-menu{display:none;flex-direction:column;gap:.4rem;padding:0 0 1.4rem;width:100%}
+.mobile-menu a{padding:.7rem 0;border-top:1px solid rgba(243,239,230,.08);color:var(--cream)}
+.mobile-menu .btn{justify-content:center;margin-top:.8rem}
+.menu-toggle:checked ~ .mobile-menu{display:flex}
+@media(min-width:820px){.nav-links{display:flex}.nav-cta{display:inline-flex}.burger{display:none}.mobile-menu{display:none!important}}
+.hero{padding:10.5rem 0 6rem;background:radial-gradient(ellipse 80% 55% at 50% -10%,#2A2823 0%,var(--dark) 65%)}
+.hero .eyebrow{color:var(--sand)}
+.hero h1{font-size:clamp(2.5rem,7vw,4.4rem);margin:1.4rem 0 1.2rem;max-width:14ch}
+.hero p{color:var(--sand);font-size:1.12rem;max-width:46ch;font-weight:300}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.4rem}
+.manifesto{background:var(--cream);color:var(--dark);text-align:center;padding:4.5rem 0}
+.manifesto .eyebrow{color:var(--muted)}
+.manifesto blockquote{font-family:var(--serif);font-size:clamp(1.6rem,4.5vw,2.6rem);font-style:italic;line-height:1.35;max-width:26ch;margin:1.2rem auto 0}
+.servicos{background:var(--dark)}
+.servicos .eyebrow{color:var(--sand)}
+.servicos h2{font-size:clamp(2rem,5vw,3rem);margin:.9rem 0 .6rem}
+.servicos .hint{color:var(--muted);font-size:.9rem}
+.grid{display:flex;gap:1.25rem;margin-top:2.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-width:none}
+.grid::-webkit-scrollbar{display:none}
+.card{flex:0 0 86%;scroll-snap-align:start;background:var(--dark-2);border:1px solid var(--dark-border);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card-art{aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:space-between;padding:1.4rem;position:relative;overflow:hidden}
+.card-art .tag{font-size:.65rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
+.card-art .big{font-family:var(--serif);font-style:italic;font-size:1.7rem;line-height:1.2}
+.art-1{background:var(--cream);color:var(--dark)}
+.art-2{background:linear-gradient(140deg,#2E2C28,#161513);color:var(--cream)}
+.art-3{background:var(--cream-2);color:var(--dark)}
+.art-4{background:linear-gradient(140deg,#3A372F,#1F1E1B);color:var(--cream)}
+.card-art .waves{position:absolute;right:-30px;bottom:-18px;width:190px;opacity:.35}
+.card-body{padding:1.6rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.card-body .num{font-size:.72rem;letter-spacing:.24em;color:var(--muted)}
+.card-body h3{font-size:1.45rem}
+.card-body p{color:var(--sand);font-weight:300;flex:1}
+.card-body .btn{align-self:flex-start}
+@media(min-width:820px){.grid{display:grid;grid-template-columns:1fr 1fr;overflow:visible;padding-bottom:0}.card{flex:none}.servicos .hint{display:none}}
+.comparativo{background:var(--cream);color:var(--dark)}
+.comparativo .eyebrow{color:var(--muted)}
+.comparativo h2{font-size:clamp(2rem,5vw,3rem);margin:.9rem 0 .6rem}
+.comparativo .lead{color:#4A463E;max-width:52ch;font-weight:300}
+.versus{display:grid;gap:1.25rem;margin-top:2.8rem}
+.vs-card{border-radius:20px;padding:1.8rem;border:1px solid var(--cream-border)}
+.vs-generica{background:var(--cream-2)}
+.vs-freedom{background:var(--dark);color:var(--cream);border-color:var(--dark)}
+.vs-card .tag{font-size:.65rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.vs-freedom .tag{color:var(--sand)}
+.vs-mock{margin:1.3rem 0;padding:1.4rem;border-radius:14px;text-align:center}
+.vs-generica .vs-mock{background:#fff;border:1px dashed var(--cream-border);font-weight:700}
+.vs-generica .vs-mock small{display:block;margin-top:.5rem;color:var(--muted);font-weight:400}
+.vs-freedom .vs-mock{background:var(--dark-2);border:1px solid var(--dark-border)}
+.vs-freedom .vs-mock svg{width:110px;margin:0 auto .6rem;color:var(--cream)}
+.vs-card blockquote{font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.4}
+.vs-card .fecho{margin-top:.9rem;opacity:.75;font-size:.95rem}
+@media(min-width:820px){.versus{grid-template-columns:1fr 1fr}}
+table{width:100%;border-collapse:collapse;margin-top:2.4rem;font-size:.95rem}
+th,td{text-align:left;padding:1rem .8rem;border-bottom:1px solid var(--cream-border);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+td:first-child{font-weight:600;white-space:nowrap}
+td:last-child{font-weight:500}
+.comparativo .cta-row{margin-top:2.4rem;text-align:center}
+@media(max-width:560px){th,td{padding:.8rem .45rem;font-size:.88rem}td:first-child{white-space:normal}}
+.contato{background:var(--dark);text-align:center}
+.contato .eyebrow{color:var(--sand)}
+.contato h2{font-size:clamp(2rem,5vw,3.1rem);margin:1rem auto .8rem;max-width:22ch}
+.contato p{color:var(--sand);font-weight:300}
+.contato .fone{font-family:var(--serif);font-size:1.5rem;margin:1.6rem 0 .4rem;color:var(--cream)}
+.contato .btn{margin-top:1.4rem}
+footer{border-top:1px solid var(--dark-border);padding:2.2rem 0;color:var(--muted);font-size:.88rem}
+.foot{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.foot svg{width:90px;color:var(--sand)}
+</style>
 </head>
-<body class="bg-freedom-dark text-freedom-cream selection:bg-freedom-cream selection:text-freedom-dark">
-
-    <!-- ==================== FIXED GLASSMORPHISM NAVBAR ==================== -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 px-6 sm:px-10 lg:px-16">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <!-- Brand Logo (Inline SVG: twin waves + Playfair Display italic + uppercase tracking) -->
-            <a href="#inicio" class="group flex flex-col items-center leading-none focus:outline-none" aria-label="Freedom Comunicação & Marketing">
-                <svg class="w-28 sm:w-32 h-auto text-freedom-cream transition-opacity duration-300 group-hover:opacity-85" viewBox="0 0 220 76" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M46 18C74 28 112 4 150 11C166 14 176 20 182 26" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
-                    <path d="M56 24C84 31 118 11 154 17C168 19.5 178 24 186 29" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.72"/>
-                    <text x="110" y="54" text-anchor="middle" fill="currentColor" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="400" font-size="38" letter-spacing="-0.02em">Freedom</text>
-                    <text x="110" y="69" text-anchor="middle" fill="#8A867C" font-family="'Plus Jakarta Sans', sans-serif" font-weight="400" font-size="7.3" letter-spacing="2.8">COMUNICAÇÃO &amp; MARKETING</text>
-                </svg>
-            </a>
-
-            <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center gap-9 text-xs uppercase tracking-editorial">
-                <a href="#inicio" class="nav-link">Início</a>
-                <a href="#servicos" class="nav-link">Serviços</a>
-                <a href="#ia-vs-freedom" class="nav-link">IA × Freedom</a>
-                <a href="#contato" class="nav-link">Contato</a>
-            </nav>
-
-            <!-- Desktop Direct WhatsApp CTA -->
-            <div class="hidden md:flex items-center">
-                <button type="button" onclick="openWhatsApp('Olá! Vim pelo site da Freedom e gostaria de conversar sobre o posicionamento da minha marca.')" class="btn-dark-primary px-6 py-2.5 text-[11px] font-medium uppercase tracking-editorial">
-                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                    </svg>
-                    WhatsApp
-                </button>
-            </div>
-
-            <!-- Mobile Rotating Hamburger Button (Pure CSS 3 spans) -->
-            <button id="menuToggle" type="button" class="hamburger-btn md:hidden focus:outline-none" aria-label="Abrir menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-
-        <!-- Mobile Slide-Down Drawer -->
-        <div id="mobileDrawer" class="mobile-drawer md:hidden">
-            <div class="rounded-2xl bg-freedom-darkElevated/95 backdrop-blur-xl border border-freedom-darkBorder p-6 shadow-2xl">
-                <nav class="flex flex-col space-y-5 text-center text-xs uppercase tracking-editorial">
-                    <a href="#inicio" class="mobile-link nav-link py-1">Início</a>
-                    <a href="#servicos" class="mobile-link nav-link py-1">Serviços</a>
-                    <a href="#ia-vs-freedom" class="mobile-link nav-link py-1">IA × Freedom</a>
-                    <a href="#contato" class="mobile-link nav-link py-1">Contato</a>
-                    <div class="pt-4 border-t border-freedom-darkBorder">
-                        <button type="button" onclick="openWhatsApp('Olá! Vim pelo site da Freedom e gostaria de conversar sobre a minha marca.'); closeMobileMenu();" class="btn-dark-primary w-full py-3.5 text-[11px] font-medium uppercase tracking-editorial">
-                            Chamar no WhatsApp
-                        </button>
-                    </div>
-                </nav>
-            </div>
-        </div>
-    </header>
-
-    <!-- ==================== 1. HERO (DARK CHARCOAL) ==================== -->
-    <section id="inicio" class="relative min-h-[94vh] flex flex-col justify-center bg-freedom-dark overflow-hidden pt-32 pb-20 px-6 sm:px-10 lg:px-16">
-        <!-- Discreet Animated Background Waves -->
-        <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-[0.07]">
-            <svg class="absolute -bottom-16 -left-24 w-[130%] h-auto text-freedom-cream animate-wave-slow" viewBox="0 0 1440 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M-80 280C220 390 480 60 880 180C1200 276 1380 110 1560 190" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M-80 320C240 420 520 110 910 220C1230 310 1400 160 1560 240" stroke="currentColor" stroke-width="1"/>
-            </svg>
-            <svg class="absolute top-12 -right-24 w-[110%] h-auto text-freedom-sand animate-wave-slower" viewBox="0 0 1440 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M-60 160C320 40 580 290 980 130C1240 26 1420 150 1560 100" stroke="currentColor" stroke-width="1.2"/>
-            </svg>
-        </div>
-
-        <!-- Subtle Ambient Glow -->
-        <div class="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[44rem] h-[44rem] rounded-full bg-freedom-cream/[0.025] blur-3xl"></div>
-
-        <!-- Centered Editorial Content -->
-        <div class="relative z-10 max-w-4xl mx-auto text-center">
-            <p class="text-[11px] sm:text-xs uppercase tracking-widestPlus text-freedom-muted mb-7 reveal">
-                @ag.freedommkt
-            </p>
-
-            <!-- Brand Wave Ornament -->
-            <div class="flex justify-center mb-8 reveal">
-                <svg class="w-28 h-6 text-freedom-sand/75" viewBox="0 0 160 28" fill="none" aria-hidden="true">
-                    <path d="M8 14C38 24 68 2 104 12C126 18 140 20 152 14" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
-                    <path d="M22 18C48 25 76 7 110 15C128 19 140 21 148 18" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.65"/>
-                </svg>
-            </div>
-
-            <h1 class="font-serif italic font-normal text-4xl sm:text-6xl lg:text-7xl leading-[1.12] text-freedom-cream tracking-tight mb-6 reveal">
-                Liberdade para seu negócio.<br>
-                <span class="text-freedom-sand">Estratégia para crescer.</span>
-            </h1>
-
-            <p class="text-base sm:text-lg font-light text-freedom-sand/85 max-w-xl mx-auto leading-relaxed mb-11 reveal">
-                Posicionamento e comunicação estratégica para marcas que querem ser lembradas.
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal">
-                <button type="button" onclick="openWhatsApp('Olá! Quero entender como a Freedom pode elevar o posicionamento do meu negócio.')" class="btn-dark-primary w-full sm:w-auto px-9 py-4 text-xs font-medium uppercase tracking-editorial">
-                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                    </svg>
-                    Chamar no WhatsApp
-                </button>
-                <a href="#servicos" class="btn-dark-outline w-full sm:w-auto px-9 py-4 text-xs font-medium uppercase tracking-editorial">
-                    Ver Serviços
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 2. MANIFESTO STRIP (EDITORIAL CREAM) ==================== -->
-    <section class="bg-freedom-cream text-freedom-dark py-16 sm:py-24 px-6 sm:px-10 lg:px-16">
-        <div class="max-w-5xl mx-auto text-center reveal">
-            <p class="text-[10px] uppercase tracking-widestPlus text-freedom-muted mb-5">Manifesto</p>
-            <blockquote class="font-serif italic text-2xl sm:text-4xl lg:text-[2.75rem] leading-[1.28] text-freedom-dark">
-                “Uma marca forte não depende apenas do que vende, mas de como se posiciona.”
-            </blockquote>
-            <div class="w-16 h-px bg-freedom-dark/25 mx-auto mt-8"></div>
-        </div>
-    </section>
-
-    <!-- ==================== 3. SERVIÇOS: VISUAL 2x2 GRID (NO TABS) ==================== -->
-    <section id="servicos" class="bg-freedom-dark text-freedom-cream py-24 sm:py-32 px-6 sm:px-10 lg:px-16">
-        <div class="max-w-7xl mx-auto">
-            <!-- Section Header -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-5 reveal">
-                <div>
-                    <p class="text-[11px] uppercase tracking-widestPlus text-freedom-muted mb-3">O que fazemos</p>
-                    <h2 class="font-serif italic text-3xl sm:text-5xl text-freedom-cream leading-tight">
-                        Quatro pilares para sua marca.
-                    </h2>
-                </div>
-                <!-- Subtle Mobile Swipe Hint -->
-                <div class="flex items-center gap-2 text-[11px] uppercase tracking-editorial text-freedom-muted md:hidden">
-                    <span>Deslize para ver</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                    </svg>
-                </div>
-            </div>
-
-            <!-- 2x2 Grid (Desktop) / Horizontal Scroll-Snap Carousel (Mobile) -->
-            <div class="services-track reveal">
-
-                <!-- Card 1: Posicionamento de Marca -->
-                <article class="service-card-snap group rounded-3xl bg-freedom-darkElevated border border-freedom-darkBorder overflow-hidden flex flex-col">
-                    <!-- Editorial Visual Preview Container (ready to swap with real <img>) -->
-                    <div class="relative aspect-[16/10] bg-gradient-to-br from-[#23211D] to-[#131210] p-6 sm:p-8 flex items-center justify-center overflow-hidden border-b border-freedom-darkBorder">
-                        <div class="w-full max-w-[230px] aspect-[4/3] rounded-xl bg-freedom-cream text-freedom-dark p-5 shadow-2xl transform transition-transform duration-500 group-hover:scale-[1.03] flex flex-col justify-between">
-                            <div class="flex items-center justify-between text-[8px] uppercase tracking-widest text-freedom-muted">
-                                <span>Brand Guide</span>
-                                <span>01</span>
-                            </div>
-                            <div class="text-center my-auto">
-                                <p class="font-serif italic text-2xl leading-none">Freedom</p>
-                                <div class="w-8 h-px bg-freedom-dark/30 mx-auto my-2"></div>
-                                <div class="flex justify-center gap-1.5">
-                                    <span class="w-4 h-4 rounded-full bg-freedom-dark"></span>
-                                    <span class="w-4 h-4 rounded-full bg-freedom-creamElevated border border-freedom-creamBorder"></span>
-                                    <span class="w-4 h-4 rounded-full bg-freedom-sand"></span>
-                                </div>
-                            </div>
-                            <div class="h-1 w-2/3 bg-freedom-dark/15 rounded-full mx-auto"></div>
-                        </div>
-                    </div>
-                    <!-- 1 Title + 1 Direct Benefit + 1 CTA -->
-                    <div class="p-7 sm:p-9 flex flex-col flex-1 justify-between gap-7">
-                        <div>
-                            <h3 class="font-serif italic text-2xl sm:text-3xl text-freedom-cream mb-2.5">
-                                Posicionamento de Marca
-                            </h3>
-                            <p class="text-sm sm:text-base text-freedom-sand/85 font-light leading-relaxed">
-                                Sua marca lembrada antes mesmo do orçamento.
-                            </p>
-                        </div>
-                        <button type="button" onclick="openWhatsApp('Olá! Tenho interesse em *Posicionamento de Marca* com a Freedom.')" class="btn-dark-primary w-full sm:w-auto self-start px-7 py-3 text-[11px] font-medium uppercase tracking-editorial">
-                            Quero este serviço
-                        </button>
-                    </div>
-                </article>
-
-                <!-- Card 2: Conteúdo com Propósito -->
-                <article class="service-card-snap group rounded-3xl bg-freedom-darkElevated border border-freedom-darkBorder overflow-hidden flex flex-col">
-                    <!-- Editorial Visual Preview Container -->
-                    <div class="relative aspect-[16/10] bg-gradient-to-br from-[#EAE4D7] to-[#D8D1C2] p-6 sm:p-8 flex items-center justify-center overflow-hidden border-b border-freedom-darkBorder">
-                        <div class="flex items-center gap-3 transform transition-transform duration-500 group-hover:scale-[1.03]">
-                            <div class="w-24 sm:w-28 aspect-[4/5] rounded-xl bg-freedom-dark text-freedom-cream p-3.5 shadow-xl flex flex-col justify-between -rotate-3">
-                                <span class="w-5 h-px bg-freedom-sand/60"></span>
-                                <p class="font-serif italic text-xs leading-snug">Propósito gera confiança.</p>
-                                <span class="text-[7px] uppercase tracking-widest text-freedom-muted">Post 01</span>
-                            </div>
-                            <div class="w-24 sm:w-28 aspect-[4/5] rounded-xl bg-freedom-cream text-freedom-dark border border-freedom-creamBorder p-3.5 shadow-xl flex flex-col justify-between rotate-3">
-                                <span class="w-5 h-px bg-freedom-dark/40"></span>
-                                <p class="font-serif italic text-xs leading-snug">Identidade que vende.</p>
-                                <span class="text-[7px] uppercase tracking-widest text-freedom-muted">Post 02</span>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- 1 Title + 1 Direct Benefit + 1 CTA -->
-                    <div class="p-7 sm:p-9 flex flex-col flex-1 justify-between gap-7">
-                        <div>
-                            <h3 class="font-serif italic text-2xl sm:text-3xl text-freedom-cream mb-2.5">
-                                Conteúdo com Propósito
-                            </h3>
-                            <p class="text-sm sm:text-base text-freedom-sand/85 font-light leading-relaxed">
-                                Cada post conduz atenção, autoridade e venda.
-                            </p>
-                        </div>
-                        <button type="button" onclick="openWhatsApp('Olá! Tenho interesse em *Conteúdo com Propósito* com a Freedom.')" class="btn-dark-primary w-full sm:w-auto self-start px-7 py-3 text-[11px] font-medium uppercase tracking-editorial">
-                            Quero este serviço
-                        </button>
-                    </div>
-                </article>
-
-                <!-- Card 3: Gestão de Percepção -->
-                <article class="service-card-snap group rounded-3xl bg-freedom-darkElevated border border-freedom-darkBorder overflow-hidden flex flex-col">
-                    <!-- Editorial Visual Preview Container -->
-                    <div class="relative aspect-[16/10] bg-gradient-to-br from-[#23211D] to-[#131210] p-6 sm:p-8 flex items-center justify-center overflow-hidden border-b border-freedom-darkBorder">
-                        <div class="w-full max-w-[260px] rounded-xl bg-freedom-dark border border-freedom-darkBorder p-4 shadow-2xl transform transition-transform duration-500 group-hover:scale-[1.03]">
-                            <div class="flex items-center gap-1.5 mb-3">
-                                <span class="w-2 h-2 rounded-full bg-freedom-muted/40"></span>
-                                <span class="w-2 h-2 rounded-full bg-freedom-muted/40"></span>
-                                <span class="w-2 h-2 rounded-full bg-freedom-muted/40"></span>
-                            </div>
-                            <div class="grid grid-cols-3 gap-2">
-                                <div class="aspect-square rounded-md bg-freedom-cream/90"></div>
-                                <div class="aspect-square rounded-md bg-freedom-darkElevated border border-freedom-cream/15 flex items-center justify-center">
-                                    <span class="font-serif italic text-[9px] text-freedom-cream">F</span>
-                                </div>
-                                <div class="aspect-square rounded-md bg-freedom-creamElevated/80"></div>
-                                <div class="aspect-square rounded-md bg-freedom-darkElevated border border-freedom-cream/15"></div>
-                                <div class="aspect-square rounded-md bg-freedom-cream/90"></div>
-                                <div class="aspect-square rounded-md bg-freedom-sand/40"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- 1 Title + 1 Direct Benefit + 1 CTA -->
-                    <div class="p-7 sm:p-9 flex flex-col flex-1 justify-between gap-7">
-                        <div>
-                            <h3 class="font-serif italic text-2xl sm:text-3xl text-freedom-cream mb-2.5">
-                                Gestão de Percepção
-                            </h3>
-                            <p class="text-sm sm:text-base text-freedom-sand/85 font-light leading-relaxed">
-                                Uma vitrine digital à altura do seu valor.
-                            </p>
-                        </div>
-                        <button type="button" onclick="openWhatsApp('Olá! Tenho interesse em *Gestão de Percepção* com a Freedom.')" class="btn-dark-primary w-full sm:w-auto self-start px-7 py-3 text-[11px] font-medium uppercase tracking-editorial">
-                            Quero este serviço
-                        </button>
-                    </div>
-                </article>
-
-                <!-- Card 4: Presença no Google & Vendas -->
-                <article class="service-card-snap group rounded-3xl bg-freedom-darkElevated border border-freedom-darkBorder overflow-hidden flex flex-col">
-                    <!-- Editorial Visual Preview Container -->
-                    <div class="relative aspect-[16/10] bg-gradient-to-br from-[#EAE4D7] to-[#D8D1C2] p-6 sm:p-8 flex items-center justify-center overflow-hidden border-b border-freedom-darkBorder">
-                        <div class="w-full max-w-[260px] rounded-xl bg-freedom-cream border border-freedom-creamBorder p-5 shadow-xl transform transition-transform duration-500 group-hover:scale-[1.03]">
-                            <div class="flex items-center justify-between mb-3">
-                                <span class="text-[9px] uppercase tracking-widest text-freedom-muted">Perfil no Google</span>
-                                <span class="text-xs tracking-tight text-freedom-dark font-medium">★★★★★ 5.0</span>
-                            </div>
-                            <div class="h-2.5 w-3/4 bg-freedom-dark rounded-full mb-2"></div>
-                            <div class="h-2 w-1/2 bg-freedom-dark/25 rounded-full mb-5"></div>
-                            <div class="flex items-end gap-2 h-12">
-                                <div class="flex-1 bg-freedom-dark/15 rounded-t-sm h-1/3"></div>
-                                <div class="flex-1 bg-freedom-dark/25 rounded-t-sm h-1/2"></div>
-                                <div class="flex-1 bg-freedom-dark/45 rounded-t-sm h-2/3"></div>
-                                <div class="flex-1 bg-freedom-dark rounded-t-sm h-full"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- 1 Title + 1 Direct Benefit + 1 CTA -->
-                    <div class="p-7 sm:p-9 flex flex-col flex-1 justify-between gap-7">
-                        <div>
-                            <h3 class="font-serif italic text-2xl sm:text-3xl text-freedom-cream mb-2.5">
-                                Presença no Google &amp; Vendas
-                            </h3>
-                            <p class="text-sm sm:text-base text-freedom-sand/85 font-light leading-relaxed">
-                                Quem pesquisa sua empresa encontra confiança imediata.
-                            </p>
-                        </div>
-                        <button type="button" onclick="openWhatsApp('Olá! Tenho interesse em *Presença no Google & Vendas* com a Freedom.')" class="btn-dark-primary w-full sm:w-auto self-start px-7 py-3 text-[11px] font-medium uppercase tracking-editorial">
-                            Quero este serviço
-                        </button>
-                    </div>
-                </article>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 4. COMPARATIVO: ARTE SOLTA COM IA × DIREÇÃO FREEDOM ==================== -->
-    <section id="ia-vs-freedom" class="bg-freedom-cream text-freedom-dark py-24 sm:py-32 px-6 sm:px-10 lg:px-16">
-        <div class="max-w-6xl mx-auto">
-            <!-- Header -->
-            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-                <p class="text-[11px] uppercase tracking-widestPlus text-freedom-muted mb-3">Comparativo Visual</p>
-                <h2 class="font-serif italic text-3xl sm:text-5xl text-freedom-dark leading-tight mb-4">
-                    Ferramenta não substitui estratégia.
-                </h2>
-                <p class="text-sm sm:text-base text-freedom-dark/75 font-light">
-                    Qualquer um gera uma arte bonita. Poucos constroem uma marca lembrada.
-                </p>
-            </div>
-
-            <!-- Side-by-Side Mockup Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 mb-14 reveal">
-                <!-- Left Card: Arte solta feita só com IA -->
-                <div class="flex flex-col">
-                    <div class="aspect-[4/4] sm:aspect-[4/3] rounded-3xl overflow-hidden relative p-8 flex flex-col items-center justify-center text-center shadow-lg border border-black/10" style="background: linear-gradient(135deg, #6D28D9 0%, #EC4899 50%, #F59E0B 100%);">
-                        <span class="px-3 py-1 rounded-full bg-white/25 backdrop-blur-sm text-white text-[10px] uppercase tracking-widest font-semibold mb-4">
-                            Template / Arte Genérica
-                        </span>
-                        <p class="text-white font-sans font-extrabold text-2xl sm:text-3xl tracking-tight drop-shadow-md leading-tight">
-                            SUPER PROMOÇÃO!<br>CHAME AGORA 🔥
-                        </p>
-                        <p class="text-white/90 text-xs mt-3 font-medium">
-                            #tendencia #viral #engajamento #postpronto
-                        </p>
-                    </div>
-                    <div class="mt-5 px-1">
-                        <p class="text-[11px] uppercase tracking-editorial text-freedom-muted mb-1">Arte solta feita só com IA</p>
-                        <p class="font-serif italic text-xl text-freedom-dark/80">
-                            “Bonito, mas não parece com a sua marca.”
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Right Card: Direção Estratégica Freedom -->
-                <div class="flex flex-col">
-                    <div class="aspect-[4/4] sm:aspect-[4/3] rounded-3xl overflow-hidden relative p-8 flex flex-col items-center justify-between text-center shadow-2xl bg-freedom-dark text-freedom-cream border border-freedom-darkBorder">
-                        <svg class="w-16 h-4 text-freedom-sand/70" viewBox="0 0 120 20" fill="none" aria-hidden="true">
-                            <path d="M6 10C30 18 56 2 84 10C98 14 108 15 114 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-                        </svg>
-                        <div class="my-auto py-4">
-                            <p class="font-serif italic text-2xl sm:text-3xl leading-snug text-freedom-cream mb-3">
-                                Marcas comuns seguem tendências.
-                            </p>
-                            <div class="w-14 h-px bg-freedom-sand/40 mx-auto my-4"></div>
-                            <p class="font-sans text-xs uppercase tracking-editorial text-freedom-sand">
-                                Marcas fortes constroem identidade.
-                            </p>
-                        </div>
-                        <span class="text-[9px] uppercase tracking-widestPlus text-freedom-muted">@ag.freedommkt</span>
-                    </div>
-                    <div class="mt-5 px-1">
-                        <p class="text-[11px] uppercase tracking-editorial text-freedom-dark font-semibold mb-1">Direção Estratégica Freedom</p>
-                        <p class="font-serif italic text-xl text-freedom-dark">
-                            “Reconhecível em 1 segundo. Feito para posicionar.”
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 4-Row Minimalist Criteria Table -->
-            <div class="bg-freedom-creamElevated border border-freedom-creamBorder rounded-3xl overflow-hidden reveal">
-                <div class="grid grid-cols-12 px-5 sm:px-8 py-4 border-b border-freedom-creamBorder text-[10px] uppercase tracking-editorial text-freedom-muted font-medium">
-                    <div class="col-span-3">Critério</div>
-                    <div class="col-span-4">Arte solta com IA</div>
-                    <div class="col-span-5 text-freedom-dark font-semibold">Freedom</div>
-                </div>
-
-                <!-- Row 1: Identidade -->
-                <div class="grid grid-cols-12 px-5 sm:px-8 py-5 border-b border-freedom-creamBorder items-center gap-2 text-xs sm:text-sm">
-                    <div class="col-span-3 font-medium text-freedom-dark">Identidade</div>
-                    <div class="col-span-4 text-freedom-dark/60">Estética genérica</div>
-                    <div class="col-span-5 text-freedom-dark font-medium">Paleta, tipografia e tom consistentes</div>
-                </div>
-
-                <!-- Row 2: Objetivo -->
-                <div class="grid grid-cols-12 px-5 sm:px-8 py-5 border-b border-freedom-creamBorder items-center gap-2 text-xs sm:text-sm">
-                    <div class="col-span-3 font-medium text-freedom-dark">Objetivo</div>
-                    <div class="col-span-4 text-freedom-dark/60">Apenas preencher feed</div>
-                    <div class="col-span-5 text-freedom-dark font-medium">Posicionar e conduzir à venda</div>
-                </div>
-
-                <!-- Row 3: Conexão -->
-                <div class="grid grid-cols-12 px-5 sm:px-8 py-5 border-b border-freedom-creamBorder items-center gap-2 text-xs sm:text-sm">
-                    <div class="col-span-3 font-medium text-freedom-dark">Conexão</div>
-                    <div class="col-span-4 text-freedom-dark/60">Fria e sem contexto local</div>
-                    <div class="col-span-5 text-freedom-dark font-medium">Pensada para a dor real do cliente</div>
-                </div>
-
-                <!-- Row 4: Resultado -->
-                <div class="grid grid-cols-12 px-5 sm:px-8 py-5 items-center gap-2 text-xs sm:text-sm">
-                    <div class="col-span-3 font-medium text-freedom-dark">Resultado</div>
-                    <div class="col-span-4 text-freedom-dark/60">Curtida passageira</div>
-                    <div class="col-span-5 text-freedom-dark font-medium">Autoridade e orçamentos no WhatsApp</div>
-                </div>
-            </div>
-
-            <!-- Direct CTA below comparison -->
-            <div class="mt-12 text-center reveal">
-                <button type="button" onclick="openWhatsApp('Olá! Vi o comparativo no site e quero uma marca que não pareça genérica. Vamos conversar?')" class="btn-cream-primary px-9 py-4 text-xs font-medium uppercase tracking-editorial">
-                    Quero uma marca que não pareça genérica
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 5. FINAL CONVERSION CTA (DARK CHARCOAL) ==================== -->
-    <section id="contato" class="bg-freedom-dark text-freedom-cream py-24 sm:py-32 px-6 sm:px-10 lg:px-16 relative overflow-hidden">
-        <div class="pointer-events-none absolute inset-0 opacity-[0.06]">
-            <svg class="absolute bottom-0 left-0 w-full h-auto text-freedom-cream" viewBox="0 0 1440 280" fill="none" aria-hidden="true">
-                <path d="M-40 210C260 60 540 260 940 120C1220 20 1380 140 1500 90" stroke="currentColor" stroke-width="1.5"/>
-            </svg>
-        </div>
-
-        <div class="max-w-4xl mx-auto text-center relative z-10 reveal">
-            <p class="text-[11px] uppercase tracking-widestPlus text-freedom-muted mb-5">Atendimento Direto</p>
-            <h2 class="font-serif italic text-3xl sm:text-5xl lg:text-6xl leading-[1.15] text-freedom-cream mb-7">
-                Vamos conversar diretamente sobre a sua marca.
-            </h2>
-            <p class="text-sm sm:text-base text-freedom-sand/85 font-light max-w-xl mx-auto leading-relaxed mb-10">
-                Sem formulários longos. Fale agora mesmo com nossa equipe pelo WhatsApp.
-            </p>
-
-            <!-- Phone Display Badge -->
-            <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-freedom-darkElevated border border-freedom-darkBorder mb-10">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span class="text-sm sm:text-base tracking-wider text-freedom-cream font-medium">(51) 9439-5047</span>
-            </div>
-
-            <div class="flex justify-center">
-                <button type="button" onclick="openWhatsApp('Olá! Vim pelo site da Freedom e gostaria de conversar diretamente pelo WhatsApp.')" class="btn-dark-primary px-10 py-4 text-xs sm:text-sm font-medium uppercase tracking-editorial">
-                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                    </svg>
-                    Iniciar conversa no WhatsApp
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 6. FOOTER (CHARCOAL #1F1E1B) ==================== -->
-    <footer class="bg-freedom-darkElevated border-t border-freedom-darkBorder py-14 px-6 sm:px-10 lg:px-16">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-            <!-- Brand Logo -->
-            <a href="#inicio" class="flex flex-col items-center md:items-start" aria-label="Voltar ao início">
-                <svg class="w-28 h-auto text-freedom-cream" viewBox
+<body>
+<header>
+  <div class="wrap">
+    <nav class="nav" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Freedom — Comunicação e Marketing">
+        <svg viewBox="0 0 120 40" fill="none" aria-hidden="true"><path d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>
+        <span><span class="brand-name">Freedom</span><br><span class="brand-sub">Comunicação &amp; Marketing</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#ia-vs-freedom">IA × Freedom</a><a href="#contato">Contato</a>
+      </div>
+      <a class="btn btn-cream nav-cta" href="https://wa.me/5551994395047?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Freedom%20e%20gostaria%20de%20conversar%20sobre%20o%20posicionamento%20da%20minha%20marca." target="_blank" rel="noopener">WhatsApp</a>
+      <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Abrir menu">
+      <label class="burger" for="menu-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
+      <div class="mobile-menu">
+        <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#ia-vs-freedom">IA × Freedom</a><a href="#contato">Contato</a>
+        <a class="btn btn-cream" href="https://wa.me/5551994395047?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Freedom%20e%20gostaria%20de%20conversar%20sobre%20a%20minha%20marca." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap reveal">
+      <p class="eyebrow">@ag.freedommkt</p>
+      <h1>Liberdade para seu negócio. <em>Estratégia para crescer.</em></h1>
+      <p>Posicionamento e comunicação estratégica para marcas que querem ser lembradas.</p>
+      <div class="hero-actions">
+        <a class="btn btn-cream" href="https://wa.me/5551994395047?text=Ol%C3%A1!%20Quero%20entender%20como%20a%20Freedom%20pode%20elevar%20o%20posicionamento%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        <a class="btn btn-ghost" href="#servicos">Ver Serviços</a>
+      </div>
+    </div>
+  </section>
+  <section class="manifesto">
+    <div class="wrap reveal">
+      <p class="eyebrow">Manifesto</p>
+      <blockquote>“Uma marca forte não depende apenas do que vende, mas de como se posiciona.”</blockquote>
+    </div>
+  </section>
+  <section class="servicos" id="servicos">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">O que fazemos</p>
+        <h2>Quatro pilares para <em>sua marca.</em></h2>
+        <p class="hint">Deslize para ver →</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="card-art art-1"><span class="tag">Brand Guide · 01</span><span class="big">Propósito gera confiança.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+          <div class="card-body"><span class="num">01</span><h3>Posicionamento de Marca</h3><p>Sua marca lembrada antes mesmo do orçamento.</p><a class="btn btn-cream" href="https://wa.me/5551994395047?text=Ol%C3%A1!%20Tenho%20interesse%20em%20*Posicionamento%20de%20Marca*%20com%20a%20Freedom." target="_blank" rel="noopener">Quero este serviço</a></div>
+        </article>
+        <article class="card reveal">
+          <div class="card-art art-2"><span class="tag">Post 01 · Post 02</span><span class="big">Identidade que vende.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+          <div class="card-body"><span class="num">02</span><h3>Conteúdo com Propósito</h3><p>Cada post conduz atenção, autoridade e venda.</p><a class="btn btn-cream" href="https://wa.me/5551994395047?text=Ol%C3%A1!%20Tenho%20interesse%20em%20*Conte%C3%BAdo%20com%20Prop%C3%B3sito*%20com%20a%20Freedom." target="_blank" rel="noopener">Quero este serviço</a></div>
+        </article>
+        <article class="card reveal">
+          <div class="card-art art-3"><span class="tag">Freedom</span><span class="big">Uma vitrine à altura do seu valor.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+          <div class="card-body"><span class="num">03</span><h3>Gestão de Percepção</h3><p>Uma vitrine digital à altura do seu valor.</p><a class="btn btn-cream" href="https://wa.me/5551994395047?text=Ol%C3%A1!%20Tenho%20interesse%20em%20*Gest%C3%A3o%20de%20Percep%C3%A7%C3%A3o*%20com%20a%20Freedom." target="_blank" rel="noopener">Quero este serviço</a></div>
+        </article>
+        <article class="card reveal">
+          <div class="card-art art-4"><span class="tag">Perfil no Google · ★★★★★ 5.0</span><span class="big">Confiança imediata.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+          <div class="card-body"><span class="num">04</span><h3>Presença no Google &amp; Vendas</h3><p>Quem pesquisa sua empresa encontra confiança imediata.</p><a class="btn btn-cream" href="https://wa.me/5551994395047?text=Ol%C3%A1!%20Tenho%20interesse%20em%20*Presen%C3%A7a%20no%20Google%20%26%20Vendas*%20com%20a%20Freedom." target="_blank" rel="noopener">Quero este serviço</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="comparativo" id="ia-vs-freedom">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Comparativo Visual</p>
+        <h2>Ferramenta não substitui <em>estratégia.</em></h2>
+        <p class="lead">Qualquer um gera uma arte bonita. Poucos constroem uma marca lembrada.</p>
+      </div>
+      <div class="versus">
+        <article class="vs-card vs-generica reveal">
+          <p class="tag">Template / Arte Genérica</p>
+          <div class="vs-mock">SUPER PROMOÇÃO!<br>CHAME AGORA 🔥<small>#tendencia #viral #engajamento #postpronto</small></div>
+          <p class="tag">Arte solta feita só com IA</p>
+          <blockquote>“Bonito, mas não parece com a sua marca.”</blockquote>
+          <p class="fecho">Marcas comuns seguem tendências.</p>
+        </article>
+        <article class="vs-card vs-freedom reveal">
+          <p class="tag">@ag.freedommkt</p>
+          <div class="vs-mock"><svg viewBox="0 0 120 40" fill="none" aria-hidden="true"><path d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>Freedom</div>
+          <p class="tag">Direção Estratégica Freedom</p>
+          <blockquote>“Reconhecível em 1 segundo. Feito para posicionar.”</blockquote>
+          <p class="fecho">Marcas fortes constroem identidade.</p>
+        </article>
+      </div>
+      <table class="reveal">
+        <thead><tr><th>Critério</th><th>Arte solta com IA</th><th>Freedom</th></tr></thead>
+        <tbody>
+          <tr><td>Identidade</td><td>Estética genérica</td><td>Paleta, tipografia e tom consistentes</td></tr>
+          <tr><td>Objetivo</td><td>Apenas preencher feed</td><td>Posicionar e conduzir à venda</td></tr>
+          <tr><td>Conexão</td><td>Fria e sem contexto local</td><td>Pensada para a dor real do cliente</td></tr>
+          <tr><td>Resultado</td><td>Curtida passageira</td><td>Autoridade e orçamentos no WhatsApp</td></tr>
+        </tbody>
+      </table>
+      <div class="cta-row reveal">
+        <a class="btn btn-dark" href="https://wa.me/5551994395047?text=Ol%C3%A1!%20Vi%20o%20comparativo%20no%20site%20e%20quero%20uma%20marca%20que%20n%C3%A3o%20pare%C3%A7a%20gen%C3%A9rica.%20Vamos%20conversar%3F" target="_blank" rel="noopener">Quero uma marca que não pareça genérica</a>
+      </div>
+    </div>
+  </section>
+  <section class="contato" id="contato">
+    <div class="wrap reveal">
+      <p class="eyebrow">Atendimento Direto</p>
+      <h2>Vamos conversar diretamente sobre <em>a sua marca.</em></h2>
+      <p>Sem formulários longos. Fale agora mesmo com nossa equipe pelo WhatsApp.</p>
+      <p class="fone">(51) 9439-5047</p>
+      <a class="btn btn-cream" href="https://wa.me/5551994395047?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Freedom%20e%20gostaria%20de%20conversar%20diretamente%20pelo%20WhatsApp." target="_blank" rel="noopener">Iniciar conversa no WhatsApp</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <svg viewBox="0 0 120 40" fill="none" aria-hidden="true"><path d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>
+    <span>Freedom — Comunicação &amp; Marketing · @ag.freedommkt</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('visible')});}
+  else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target);}});
+    },{threshold:.12});
+    els.forEach(function(e){io.observe(e)});
+  }
+  var toggle=document.getElementById('menu-toggle');
+  document.querySelectorAll('.mobile-menu a').forEach(function(a){
+    a.addEventListener('click',function(){toggle.checked=false;});
+  });
+})();
+</script>
+</body>
+</html>
