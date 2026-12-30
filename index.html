@@ -52,8 +52,8 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 .nav-links a:hover,.nav-links a:focus-visible{color:var(--cream)}
 .nav-cta{display:none;padding:.6rem 1.4rem;font-size:.88rem}
 .menu-toggle{position:absolute;opacity:0;pointer-events:none}
-.burger{display:flex;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;padding:10px;cursor:pointer;transition:transform .45s ease}
-.burger span{display:block;height:2px;background:var(--cream);border-radius:2px;transition:transform .35s ease,opacity .25s ease}
+.burger{display:flex;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;padding:10px;cursor:pointer;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.burger span{display:block;height:2px;background:var(--cream);border-radius:2px;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .45s ease}
 .menu-toggle:checked ~ .burger{transform:rotate(180deg)}
 .menu-toggle:checked ~ .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .menu-toggle:checked ~ .burger span:nth-child(2){opacity:0}
