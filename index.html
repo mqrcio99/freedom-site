@@ -46,7 +46,7 @@ h1 em,h2 em{font-style:italic}
 section{padding:5.5rem 0}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visible{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.arte-freedom .brilho{animation:none;opacity:0}.arte-freedom::before{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.arte-freedom .brilho{animation:none;opacity:0}.arte-freedom::before,.arte-freedom::after{animation:none;opacity:0}.arte-freedom .sparkle{animation:none;opacity:0}}
 .logo-wave{overflow:visible}
 .wave-a,.wave-b{stroke-linecap:round}
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.9rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
@@ -129,11 +129,15 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 .vs-img{padding:0;overflow:hidden;aspect-ratio:1}
 .vs-img img{display:block;width:100%;height:100%;object-fit:cover}
 .arte-freedom{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;margin:1.3rem 0;border-radius:14px;background:var(--cream);color:var(--dark);container-type:inline-size;border:1px solid rgba(243,239,230,.2);box-shadow:0 18px 42px rgba(0,0,0,.38)}
-/* Reflexo glass: faixa diagonal de luz atravessa o fundo uma vez por ciclo de 11s,
-   atrás do conteúdo, com pausa longa entre as passagens */
-.arte-freedom::before{content:"";position:absolute;z-index:0;top:-35%;left:0;width:44%;height:170%;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14) 28%,rgba(255,252,244,.56) 50%,rgba(196,160,96,.24) 72%,transparent);filter:blur(16px);transform:translateX(-160%) rotate(18deg);animation:glass-freedom 9s ease-in-out infinite}
-@keyframes glass-freedom{0%{transform:translateX(-160%) rotate(18deg);opacity:0}10%{opacity:.92}38%,100%{transform:translateX(320%) rotate(18deg);opacity:0}}
-.arte-textura{position:absolute;z-index:0;inset:0;width:100%;height:100%}
+/* Reflexo glass: faixa diagonal de luz atravessa o fundo atrás das letras uma
+   vez por ciclo de 9s, com pausa entre as passagens. É O efeito que chama o
+   olho no card (compete com a arte 3D do outro lado), então a faixa é larga e
+   presente — mas segue atrás do conteúdo, sem lavar a leitura. Um segundo
+   reflexo fino vem logo atrás do principal, como reflexo duplo de vidro. */
+.arte-freedom::before{content:"";position:absolute;z-index:0;top:-35%;left:0;width:58%;height:170%;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2) 26%,rgba(255,252,244,.78) 50%,rgba(196,160,96,.34) 74%,transparent);filter:blur(14px);transform:translateX(-140%) rotate(18deg);animation:glass-freedom 9s ease-in-out infinite}
+.arte-freedom::after{content:"";position:absolute;z-index:0;top:-35%;left:0;width:16%;height:170%;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,252,244,.55) 50%,rgba(196,160,96,.22) 78%,transparent);filter:blur(8px);transform:translateX(-520%) rotate(18deg);animation:glass-freedom-fino 9s ease-in-out .45s infinite}
+@keyframes glass-freedom{0%{transform:translateX(-140%) rotate(18deg);opacity:0}10%{opacity:1}38%,100%{transform:translateX(260%) rotate(18deg);opacity:0}}
+@keyframes glass-freedom-fino{0%{transform:translateX(-520%) rotate(18deg);opacity:0}10%{opacity:.9}38%,100%{transform:translateX(760%) rotate(18deg);opacity:0}}
 .arte-conteudo{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%}
 .arte-simbolo{width:19%;color:var(--dark);margin-bottom:10cqw}
 .arte-titulo{font-family:var(--serif);font-style:italic;font-weight:500;font-size:12.5cqw;line-height:1.12}
@@ -146,6 +150,12 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 .arte-freedom .brilho-simbolo{stroke-opacity:.55;animation-delay:-3.5s}
 .arte-freedom .brilho-simbolo-b{animation-delay:-3.15s}
 @keyframes brilho-onda{0%,55%{stroke-dashoffset:9;opacity:0}62%{opacity:.95}92%{stroke-dashoffset:-100;opacity:.95}100%{stroke-dashoffset:-100;opacity:0}}
+/* Sparkle: estrela de 4 pontas dourada, acende ~1,1s por ciclo de 7s (ritmo da onda).
+   Dois alternados, nunca juntos: pontinha da onda de baixo e canto superior direito */
+.arte-freedom .sparkle{position:absolute;z-index:2;pointer-events:none;opacity:0;filter:drop-shadow(0 0 6px rgba(160,130,80,.8));animation:sparkle-freedom 7s ease-in-out infinite}
+.arte-freedom .sparkle-onda{width:10cqw;left:72%;top:65%;animation-delay:-1.2s}
+.arte-freedom .sparkle-canto{width:7.5cqw;left:83%;top:11%;animation-delay:-4.7s}
+@keyframes sparkle-freedom{0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(-25deg)}7%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(6deg)}11%{opacity:.95;transform:translate(-50%,-50%) scale(.92) rotate(12deg)}16%,100%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(28deg)}}
 .vs-card blockquote{font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.4}
 .vs-card .fecho{margin-top:auto;padding-top:.9rem;opacity:.75;font-size:.95rem}
 @media(min-width:820px){.versus{grid-template-columns:1fr 1fr}}
@@ -252,13 +262,14 @@ section[id]{scroll-margin-top:84px}
         </article>
         <article class="vs-card vs-freedom reveal">
           <div class="arte-freedom" role="img" aria-label="Arte da Freedom: Liberdade para focar. Estratégia para crescer.">
-            <svg class="arte-textura" viewBox="0 0 400 400" preserveAspectRatio="none" fill="none" aria-hidden="true"><g stroke="#161513" stroke-width="1.2" opacity=".05"><path d="M-10 45 C 70 25, 140 65, 220 45 S 360 25, 410 45"/><path d="M-10 115 C 80 95, 150 135, 230 115 S 350 95, 410 115"/><path d="M-10 185 C 60 165, 150 205, 220 185 S 360 165, 410 185"/><path d="M-10 255 C 80 235, 140 275, 230 255 S 350 235, 410 255"/><path d="M-10 325 C 70 305, 150 345, 220 325 S 360 305, 410 325"/><path d="M-10 385 C 80 365, 150 405, 230 385 S 350 365, 410 385"/></g></svg>
             <div class="arte-conteudo" aria-hidden="true">
               <svg class="arte-simbolo" viewBox="0 0 120 40" fill="none"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/><path class="wave-a brilho brilho-simbolo" pathLength="100" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="#B49A6A" stroke-width="2.2"/><path class="wave-b brilho brilho-simbolo brilho-simbolo-b" pathLength="100" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="#B49A6A" stroke-width="2.2"/></svg>
               <p class="arte-titulo">Liberdade<br>para focar.</p>
               <svg class="arte-linha" viewBox="0 0 120 28" fill="none"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="1.6"/><path class="wave-a brilho" pathLength="100" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="#B49A6A" stroke-width="2.4"/></svg>
               <p class="arte-sub">Estratégia para crescer.</p>
             </div>
+            <svg class="sparkle sparkle-onda" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0 C13 7 17 11 24 12 C17 13 13 17 12 24 C11 17 7 13 0 12 C7 11 11 7 12 0 Z" fill="#B49A6A"/><circle cx="12" cy="12" r="1.6" fill="#FFF6E0"/></svg>
+            <svg class="sparkle sparkle-canto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0 C13 7 17 11 24 12 C17 13 13 17 12 24 C11 17 7 13 0 12 C7 11 11 7 12 0 Z" fill="#B49A6A"/><circle cx="12" cy="12" r="1.6" fill="#FFF6E0"/></svg>
           </div>
           <p class="tag">Direção Estratégica Freedom</p>
           <blockquote>“Reconhecível em 1 segundo. Feito para posicionar.”</blockquote>
