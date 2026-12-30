@@ -86,6 +86,10 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 .hero h1{font-size:clamp(2.5rem,7vw,4.4rem);margin:0 0 1.2rem;max-width:14ch}
 .hero p{color:var(--sand);font-size:1.12rem;max-width:46ch;font-weight:300}
 .hero-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.4rem}
+.hero .hero-prova{display:flex;max-width:none;font-weight:400;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem;margin-top:3rem;padding-top:1.4rem;border-top:1px solid rgba(243,239,230,.12);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero-prova .local{display:inline-flex;align-items:center;gap:.6rem;color:var(--sand);font-weight:600}
+.hero-prova .local svg{width:34px;color:var(--sand)}
+.hero-prova .pilares{letter-spacing:.1em}
 .manifesto{background:var(--cream);color:var(--dark);text-align:center;padding:4.5rem 0}
 .manifesto .eyebrow{color:var(--muted)}
 .manifesto blockquote{font-family:var(--serif);font-size:clamp(1.6rem,4.5vw,2.6rem);font-style:italic;line-height:1.35;max-width:26ch;margin:1.2rem auto 0}
@@ -97,14 +101,16 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 .grid::-webkit-scrollbar{display:none}
 .card{flex:0 0 86%;scroll-snap-align:start;background:var(--dark-2);border:1px solid var(--dark-border);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .card-art{aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:flex-end;padding:1.4rem;position:relative;overflow:hidden}
-.card-art .big{font-family:var(--serif);font-style:italic;font-size:1.7rem;line-height:1.2}
+.card-art .big{font-family:var(--serif);font-style:italic;font-size:1.7rem;line-height:1.2;position:relative;z-index:1;max-width:12ch}
+.card-art .ghost{position:absolute;top:.4rem;right:1.1rem;font-family:var(--serif);font-style:italic;font-weight:500;font-size:5.6rem;line-height:1;opacity:.1;pointer-events:none}
 .art-1{background:var(--cream);color:var(--dark)}
 .art-2{background:linear-gradient(140deg,#2E2C28,#161513);color:var(--cream)}
 .art-3{background:var(--cream-2);color:var(--dark)}
 .art-4{background:linear-gradient(140deg,#3A372F,#1F1E1B);color:var(--cream)}
 .card-art .waves{position:absolute;right:-30px;bottom:-18px;width:190px;opacity:.35}
 .card-body{padding:1.6rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
-.card-body .num{font-size:.72rem;letter-spacing:.24em;color:var(--muted)}
+.card-body .entrega{flex:none;border-top:1px solid var(--dark-border);padding-top:.95rem;font-size:.74rem;letter-spacing:.15em;text-transform:uppercase;color:var(--sand)}
+.card-body .entrega b{color:var(--muted);font-weight:600}
 .card-body h3{font-size:1.45rem}
 .card-body p{color:var(--sand);font-weight:300;flex:1}
 @media(min-width:820px){.grid{display:grid;grid-template-columns:1fr 1fr;overflow:visible;padding-bottom:0}.card{flex:none}.servicos .hint{display:none}}
@@ -113,16 +119,16 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 .comparativo h2{font-size:clamp(2rem,5vw,3rem);margin:.9rem 0 .6rem}
 .comparativo .lead{color:#4A463E;max-width:52ch;font-weight:300}
 .versus{display:grid;gap:1.25rem;margin-top:2.8rem}
-.vs-card{border-radius:20px;padding:1.8rem;border:1px solid var(--cream-border)}
+.vs-card{border-radius:20px;padding:1.8rem;border:1px solid var(--cream-border);display:flex;flex-direction:column}
 .vs-generica{background:var(--cream-2)}
-.vs-freedom{background:var(--dark);color:var(--cream);border-color:var(--dark)}
+.vs-freedom{background:var(--dark);color:var(--cream);border-color:#3A372F}
 .vs-card .tag{font-size:.65rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--muted)}
 .vs-freedom .tag{color:var(--sand)}
 .vs-mock{margin:1.3rem 0;padding:1.4rem;border-radius:14px;text-align:center}
-.vs-generica .vs-mock{background:#fff;border:1px dashed var(--cream-border);font-weight:700}
-.vs-img{padding:0;overflow:hidden}
-.vs-img img{display:block;width:100%;height:auto}
-.arte-freedom{position:relative;overflow:hidden;aspect-ratio:1;margin:1.3rem 0;border-radius:14px;background:var(--cream);color:var(--dark);container-type:inline-size}
+.vs-generica .vs-mock{background:transparent;border:1px solid var(--cream-border)}
+.vs-img{padding:0;overflow:hidden;aspect-ratio:1}
+.vs-img img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.7) contrast(.96) brightness(.98)}
+.arte-freedom{position:relative;overflow:hidden;aspect-ratio:1;margin:1.3rem 0;border-radius:14px;background:var(--cream);color:var(--dark);container-type:inline-size;border:1px solid rgba(243,239,230,.2);box-shadow:0 18px 42px rgba(0,0,0,.38)}
 .arte-textura{position:absolute;inset:0;width:100%;height:100%}
 .arte-conteudo{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%}
 .arte-simbolo{width:19%;color:var(--dark);margin-bottom:10cqw}
@@ -130,7 +136,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 .arte-linha{width:38%;color:var(--dark);margin:6cqw 0 5cqw}
 .arte-sub{font-size:5cqw;font-weight:400;color:#2A2823}
 .vs-card blockquote{font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.4}
-.vs-card .fecho{margin-top:.9rem;opacity:.75;font-size:.95rem}
+.vs-card .fecho{margin-top:auto;padding-top:.9rem;opacity:.75;font-size:.95rem}
 @media(min-width:820px){.versus{grid-template-columns:1fr 1fr}}
 .comparativo .cta-row{margin-top:2.8rem;text-align:center}
 .contato{background:var(--dark);text-align:center}
@@ -139,11 +145,19 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 .contato p{color:var(--sand);font-weight:300}
 .contato .btn{margin-top:1.9rem}
 footer{border-top:1px solid var(--dark-border);padding:2.2rem 0;color:var(--muted);font-size:.88rem}
-.foot{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.foot{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:center;justify-content:space-between}
+.foot-marca{display:flex;align-items:center;gap:1rem}
 .foot svg{width:90px;color:var(--sand)}
+.foot-nav{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem}
+.foot-nav a{color:var(--muted);transition:color .2s}
+.foot-nav a:hover,.foot-nav a:focus-visible{color:var(--cream)}
+.foot-topo{color:var(--sand);font-weight:600}
+.foot-topo:hover,.foot-topo:focus-visible{color:var(--cream)}
+section[id]{scroll-margin-top:84px}
 </style>
 </head>
 <body>
+<!-- WhatsApp 5551994395047: número aguarda confirmação da Freedom antes de divulgar -->
 <header>
   <div class="wrap">
     <nav class="nav" aria-label="Navegação principal">
@@ -172,6 +186,10 @@ footer{border-top:1px solid var(--dark-border);padding:2.2rem 0;color:var(--mute
       <div class="hero-actions">
         <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
       </div>
+      <p class="hero-prova">
+        <span class="local"><svg class="logo-wave" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="3"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="3" opacity=".55"/></svg>Tramandaí · Litoral Norte</span>
+        <span class="pilares">Posicionamento · Conteúdo · Percepção · Presença no Google</span>
+      </p>
     </div>
   </section>
   <section class="manifesto">
@@ -189,20 +207,20 @@ footer{border-top:1px solid var(--dark-border);padding:2.2rem 0;color:var(--mute
       </div>
       <div class="grid">
         <article class="card reveal">
-          <div class="card-art art-1"><span class="big">Propósito gera confiança.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
-          <div class="card-body"><span class="num">01</span><h3>Posicionamento de Marca</h3><p>Lembrada antes mesmo do orçamento.</p></div>
+          <div class="card-art art-1"><span class="ghost" aria-hidden="true">01</span><span class="big">Propósito gera confiança.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+          <div class="card-body"><h3>Posicionamento de Marca</h3><p>Lembrada antes mesmo do orçamento.</p><p class="entrega"><b>Entrega</b> · Identidade e tom definidos</p></div>
         </article>
         <article class="card reveal">
-          <div class="card-art art-2"><span class="big">Identidade que vende.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
-          <div class="card-body"><span class="num">02</span><h3>Conteúdo com Propósito</h3><p>Atenção, autoridade e venda em cada post.</p></div>
+          <div class="card-art art-2"><span class="ghost" aria-hidden="true">02</span><span class="big">Identidade que vende.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+          <div class="card-body"><h3>Conteúdo com Propósito</h3><p>Atenção, autoridade e venda em cada post.</p><p class="entrega"><b>Entrega</b> · Posts com direção</p></div>
         </article>
         <article class="card reveal">
-          <div class="card-art art-3"><span class="big">Uma vitrine à altura do seu valor.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
-          <div class="card-body"><span class="num">03</span><h3>Gestão de Percepção</h3><p>Imagem à altura do que você entrega.</p></div>
+          <div class="card-art art-3"><span class="ghost" aria-hidden="true">03</span><span class="big">Uma vitrine à altura do seu valor.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+          <div class="card-body"><h3>Gestão de Percepção</h3><p>Imagem à altura do que você entrega.</p><p class="entrega"><b>Entrega</b> · Vitrine à altura</p></div>
         </article>
         <article class="card reveal">
-          <div class="card-art art-4"><span class="big">Confiança imediata.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
-          <div class="card-body"><span class="num">04</span><h3>Presença no Google &amp; Vendas</h3><p>Quem pesquisa, encontra confiança.</p></div>
+          <div class="card-art art-4"><span class="ghost" aria-hidden="true">04</span><span class="big">Confiança imediata.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+          <div class="card-body"><h3>Presença no Google &amp; Vendas</h3><p>Quem pesquisa, encontra confiança.</p><p class="entrega"><b>Entrega</b> · Encontrada na busca</p></div>
         </article>
       </div>
     </div>
@@ -252,8 +270,14 @@ footer{border-top:1px solid var(--dark-border);padding:2.2rem 0;color:var(--mute
 </main>
 <footer>
   <div class="wrap foot">
-    <svg class="logo-wave" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>
-    <span>Freedom — Comunicação &amp; Marketing</span>
+    <div class="foot-marca">
+      <svg class="logo-wave" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>
+      <span>Freedom — Comunicação &amp; Marketing</span>
+    </div>
+    <nav class="foot-nav" aria-label="Navegação do rodapé">
+      <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#ia-vs-freedom">IA × Freedom</a><a href="#contato">Contato</a>
+    </nav>
+    <a class="foot-topo" href="#inicio">Voltar ao topo ↑</a>
   </div>
 </footer>
 <script>
