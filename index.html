@@ -108,6 +108,13 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 .vs-img img{display:block;width:100%;height:auto}
 .vs-freedom .vs-mock{background:var(--dark-2);border:1px solid var(--dark-border)}
 .vs-freedom .vs-mock svg{width:110px;margin:0 auto .6rem;color:var(--cream)}
+.arte-freedom{position:relative;overflow:hidden;aspect-ratio:1;margin:1.3rem 0;border-radius:14px;background:var(--cream);color:var(--dark);container-type:inline-size}
+.arte-textura{position:absolute;inset:0;width:100%;height:100%}
+.arte-conteudo{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%}
+.arte-simbolo{width:19%;color:var(--dark);margin-bottom:10cqw}
+.arte-titulo{font-family:var(--serif);font-style:italic;font-weight:500;font-size:12.5cqw;line-height:1.12}
+.arte-linha{width:38%;color:var(--dark);margin:6cqw 0 5cqw}
+.arte-sub{font-size:5cqw;font-weight:400;color:#2A2823}
 .vs-card blockquote{font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.4}
 .vs-card .fecho{margin-top:.9rem;opacity:.75;font-size:.95rem}
 @media(min-width:820px){.versus{grid-template-columns:1fr 1fr}}
@@ -202,7 +209,15 @@ footer{border-top:1px solid var(--dark-border);padding:2.2rem 0;color:var(--mute
           <p class="fecho">Marcas comuns seguem tendências.</p>
         </article>
         <article class="vs-card vs-freedom reveal">
-          <div class="vs-mock vs-img"><img src="arte-freedom.jpg" alt="Arte da Freedom: Liberdade para focar. Estratégia para crescer." loading="lazy" width="307" height="323"></div>
+          <div class="arte-freedom" role="img" aria-label="Arte da Freedom: Liberdade para focar. Estratégia para crescer.">
+            <svg class="arte-textura" viewBox="0 0 400 400" preserveAspectRatio="none" fill="none" aria-hidden="true"><g stroke="#161513" stroke-width="1.2" opacity=".05"><path d="M-10 45 C 70 25, 140 65, 220 45 S 360 25, 410 45"/><path d="M-10 115 C 80 95, 150 135, 230 115 S 350 95, 410 115"/><path d="M-10 185 C 60 165, 150 205, 220 185 S 360 165, 410 185"/><path d="M-10 255 C 80 235, 140 275, 230 255 S 350 235, 410 255"/><path d="M-10 325 C 70 305, 150 345, 220 325 S 360 305, 410 325"/><path d="M-10 385 C 80 365, 150 405, 230 385 S 350 365, 410 385"/></g></svg>
+            <div class="arte-conteudo" aria-hidden="true">
+              <svg class="arte-simbolo" viewBox="0 0 120 40" fill="none"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>
+              <p class="arte-titulo">Liberdade<br>para focar.</p>
+              <svg class="arte-linha" viewBox="0 0 120 28" fill="none"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="1.6"/></svg>
+              <p class="arte-sub">Estratégia para crescer.</p>
+            </div>
+          </div>
           <p class="tag">Direção Estratégica Freedom</p>
           <blockquote>“Reconhecível em 1 segundo. Feito para posicionar.”</blockquote>
           <p class="fecho">Marcas fortes constroem identidade.</p>
