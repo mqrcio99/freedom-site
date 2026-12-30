@@ -46,7 +46,7 @@ h1 em,h2 em{font-style:italic}
 section{padding:5.5rem 0}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visible{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.arte-freedom .brilho{animation:none;opacity:0}.arte-freedom::before,.arte-freedom::after{animation:none;opacity:0}.arte-freedom .sparkle{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.arte-freedom .brilho{animation:none;opacity:0}.arte-freedom::before,.arte-freedom::after{animation:none;opacity:0}.arte-freedom .sparkle{animation:none;opacity:0}.arte-freedom .arte-titulo{animation:none;transform:none}}
 .logo-wave{overflow:visible}
 .wave-a,.wave-b{stroke-linecap:round}
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.9rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
@@ -140,7 +140,11 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 @keyframes glass-freedom-fino{0%{transform:translateX(-520%) rotate(18deg);opacity:0}10%{opacity:.9}38%,100%{transform:translateX(760%) rotate(18deg);opacity:0}}
 .arte-conteudo{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%}
 .arte-simbolo{width:19%;color:var(--dark);margin-bottom:10cqw}
-.arte-titulo{font-family:var(--serif);font-style:italic;font-weight:500;font-size:12.5cqw;line-height:1.12}
+.arte-titulo{font-family:var(--serif);font-style:italic;font-weight:500;font-size:12.5cqw;line-height:1.12;transform-origin:center;animation:zoom-titulo-freedom 9s cubic-bezier(.45,0,.25,1) infinite}
+/* Zoom slow só no texto principal: depois que o reflexo passa (~3,8s do ciclo
+   de 9s), o título cresce devagar em direção ao usuário até 1.05 e retorna a 1
+   antes do próximo ciclo. Card, fundo, ondas e sparkles ficam parados */
+@keyframes zoom-titulo-freedom{0%,44%{transform:scale(1)}70%,76%{transform:scale(1.05)}95%,100%{transform:scale(1)}}
 .arte-linha{width:38%;color:var(--dark);margin:6cqw 0 5cqw}
 .arte-sub{font-size:5cqw;font-weight:400;color:#2A2823}
 .arte-simbolo,.arte-linha{overflow:visible}
