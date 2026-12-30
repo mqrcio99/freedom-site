@@ -28,14 +28,22 @@ h1 em,h2 em{font-style:italic}
 section{padding:5.5rem 0}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visible{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.logo-wave .wave-a,.logo-wave .wave-b{animation:none}}
+.logo-wave{overflow:visible}
+.logo-wave .wave-a{animation:wave-a 3.2s ease-in-out infinite}
+.logo-wave .wave-b{animation:wave-b 3.2s ease-in-out infinite}
+@keyframes wave-a{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes wave-b{0%,100%{transform:translateY(0)}50%{transform:translateY(2.5px)}}
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.9rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.btn-cream{background:var(--cream);color:var(--dark)}
-.btn-cream:hover,.btn-cream:focus-visible,.btn-cream:active{background:var(--cream-2);color:var(--dark);outline:2px solid var(--sand);outline-offset:2px}
-.btn-dark{background:var(--dark);color:var(--cream)}
-.btn-dark:hover,.btn-dark:focus-visible,.btn-dark:active{background:var(--dark-2);color:var(--cream);outline:2px solid var(--muted);outline-offset:2px}
-.btn-ghost{background:transparent;color:var(--cream);border-color:var(--dark-border)}
-.btn-ghost:hover,.btn-ghost:focus-visible,.btn-ghost:active{background:var(--dark-2);color:var(--cream);outline:2px solid var(--sand);outline-offset:2px}
+.btn-cream{background:var(--cream);color:var(--dark);border-color:var(--cream-2)}
+.btn-cream:hover,.btn-cream:active{background:var(--cream-2);color:var(--dark)}
+.btn-cream:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+.btn-dark{background:var(--dark);color:var(--cream);border-color:var(--dark)}
+.btn-dark:hover,.btn-dark:active{background:var(--dark-2);color:var(--cream)}
+.btn-dark:focus-visible{outline:2px solid var(--muted);outline-offset:2px}
+.btn-ghost{background:transparent;color:var(--cream);border-color:rgba(243,239,230,.55)}
+.btn-ghost:hover,.btn-ghost:active{background:var(--dark-2);color:var(--cream);border-color:var(--cream)}
+.btn-ghost:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
 header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(243,239,230,.08)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:.7rem}
@@ -61,7 +69,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 @media(min-width:820px){.nav-links{display:flex}.nav-cta{display:inline-flex}.burger{display:none}.mobile-menu{display:none!important}}
 .hero{padding:10.5rem 0 6rem;background:radial-gradient(ellipse 80% 55% at 50% -10%,#2A2823 0%,var(--dark) 65%)}
 .hero .eyebrow{color:var(--sand)}
-.hero h1{font-size:clamp(2.5rem,7vw,4.4rem);margin:1.4rem 0 1.2rem;max-width:14ch}
+.hero h1{font-size:clamp(2.5rem,7vw,4.4rem);margin:0 0 1.2rem;max-width:14ch}
 .hero p{color:var(--sand);font-size:1.12rem;max-width:46ch;font-weight:300}
 .hero-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.4rem}
 .manifesto{background:var(--cream);color:var(--dark);text-align:center;padding:4.5rem 0}
@@ -74,8 +82,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 .grid{display:flex;gap:1.25rem;margin-top:2.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-width:none}
 .grid::-webkit-scrollbar{display:none}
 .card{flex:0 0 86%;scroll-snap-align:start;background:var(--dark-2);border:1px solid var(--dark-border);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.card-art{aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:space-between;padding:1.4rem;position:relative;overflow:hidden}
-.card-art .tag{font-size:.65rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
+.card-art{aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:flex-end;padding:1.4rem;position:relative;overflow:hidden}
 .card-art .big{font-family:var(--serif);font-style:italic;font-size:1.7rem;line-height:1.2}
 .art-1{background:var(--cream);color:var(--dark)}
 .art-2{background:linear-gradient(140deg,#2E2C28,#161513);color:var(--cream)}
@@ -86,7 +93,6 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 .card-body .num{font-size:.72rem;letter-spacing:.24em;color:var(--muted)}
 .card-body h3{font-size:1.45rem}
 .card-body p{color:var(--sand);font-weight:300;flex:1}
-.card-body .btn{align-self:flex-start}
 @media(min-width:820px){.grid{display:grid;grid-template-columns:1fr 1fr;overflow:visible;padding-bottom:0}.card{flex:none}.servicos .hint{display:none}}
 .comparativo{background:var(--cream);color:var(--dark)}
 .comparativo .eyebrow{color:var(--muted)}
@@ -106,19 +112,12 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,21,19,.72);
 .vs-card blockquote{font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.4}
 .vs-card .fecho{margin-top:.9rem;opacity:.75;font-size:.95rem}
 @media(min-width:820px){.versus{grid-template-columns:1fr 1fr}}
-table{width:100%;border-collapse:collapse;margin-top:2.4rem;font-size:.95rem}
-th,td{text-align:left;padding:1rem .8rem;border-bottom:1px solid var(--cream-border);vertical-align:top}
-th{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-td:first-child{font-weight:600;white-space:nowrap}
-td:last-child{font-weight:500}
-.comparativo .cta-row{margin-top:2.4rem;text-align:center}
-@media(max-width:560px){th,td{padding:.8rem .45rem;font-size:.88rem}td:first-child{white-space:normal}}
+.comparativo .cta-row{margin-top:2.8rem;text-align:center}
 .contato{background:var(--dark);text-align:center}
 .contato .eyebrow{color:var(--sand)}
 .contato h2{font-size:clamp(2rem,5vw,3.1rem);margin:1rem auto .8rem;max-width:22ch}
 .contato p{color:var(--sand);font-weight:300}
-.contato .fone{font-family:var(--serif);font-size:1.5rem;margin:1.6rem 0 .4rem;color:var(--cream)}
-.contato .btn{margin-top:1.4rem}
+.contato .btn{margin-top:1.9rem}
 footer{border-top:1px solid var(--dark-border);padding:2.2rem 0;color:var(--muted);font-size:.88rem}
 .foot{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
 .foot svg{width:90px;color:var(--sand)}
@@ -129,7 +128,7 @@ footer{border-top:1px solid var(--dark-border);padding:2.2rem 0;color:var(--mute
   <div class="wrap">
     <nav class="nav" aria-label="Navegação principal">
       <a class="brand" href="#inicio" aria-label="Freedom — Comunicação e Marketing">
-        <svg viewBox="0 0 120 40" fill="none" aria-hidden="true"><path d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>
+        <svg class="logo-wave" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>
         <span><span class="brand-name">Freedom</span><br><span class="brand-sub">Comunicação &amp; Marketing</span></span>
       </a>
       <div class="nav-links">
@@ -148,11 +147,9 @@ footer{border-top:1px solid var(--dark-border);padding:2.2rem 0;color:var(--mute
 <main>
   <section class="hero" id="inicio">
     <div class="wrap reveal">
-      <p class="eyebrow">@ag.freedommkt</p>
       <h1>Liberdade para seu negócio. <em>Estratégia para crescer.</em></h1>
       <p>Posicionamento e comunicação estratégica para marcas que querem ser lembradas.</p>
       <div class="hero-actions">
-        <a class="btn btn-cream" href="https://wa.me/5551994395047?text=Ol%C3%A1!%20Quero%20entender%20como%20a%20Freedom%20pode%20elevar%20o%20posicionamento%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Chamar no WhatsApp</a>
         <a class="btn btn-ghost" href="#servicos">Ver Serviços</a>
       </div>
     </div>
@@ -172,20 +169,20 @@ footer{border-top:1px solid var(--dark-border);padding:2.2rem 0;color:var(--mute
       </div>
       <div class="grid">
         <article class="card reveal">
-          <div class="card-art art-1"><span class="tag">Brand Guide · 01</span><span class="big">Propósito gera confiança.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
-          <div class="card-body"><span class="num">01</span><h3>Posicionamento de Marca</h3><p>Sua marca lembrada antes mesmo do orçamento.</p><a class="btn btn-cream" href="https://wa.me/5551994395047?text=Ol%C3%A1!%20Tenho%20interesse%20em%20*Posicionamento%20de%20Marca*%20com%20a%20Freedom." target="_blank" rel="noopener">Quero este serviço</a></div>
+          <div class="card-art art-1"><span class="big">Propósito gera confiança.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+          <div class="card-body"><span class="num">01</span><h3>Posicionamento de Marca</h3><p>Sua marca lembrada antes mesmo do orçamento.</p></div>
         </article>
         <article class="card reveal">
-          <div class="card-art art-2"><span class="tag">Post 01 · Post 02</span><span class="big">Identidade que vende.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
-          <div class="card-body"><span class="num">02</span><h3>Conteúdo com Propósito</h3><p>Cada post conduz atenção, autoridade e venda.</p><a class="btn btn-cream" href="https://wa.me/5551994395047?text=Ol%C3%A1!%20Tenho%20interesse%20em%20*Conte%C3%BAdo%20com%20Prop%C3%B3sito*%20com%20a%20Freedom." target="_blank" rel="noopener">Quero este serviço</a></div>
+          <div class="card-art art-2"><span class="big">Identidade que vende.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+          <div class="card-body"><span class="num">02</span><h3>Conteúdo com Propósito</h3><p>Cada post conduz atenção, autoridade e venda.</p></div>
         </article>
         <article class="card reveal">
-          <div class="card-art art-3"><span class="tag">Freedom</span><span class="big">Uma vitrine à altura do seu valor.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
-          <div class="card-body"><span class="num">03</span><h3>Gestão de Percepção</h3><p>Uma vitrine digital à altura do seu valor.</p><a class="btn btn-cream" href="https://wa.me/5551994395047?text=Ol%C3%A1!%20Tenho%20interesse%20em%20*Gest%C3%A3o%20de%20Percep%C3%A7%C3%A3o*%20com%20a%20Freedom." target="_blank" rel="noopener">Quero este serviço</a></div>
+          <div class="card-art art-3"><span class="big">Uma vitrine à altura do seu valor.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+          <div class="card-body"><span class="num">03</span><h3>Gestão de Percepção</h3><p>Uma vitrine digital à altura do seu valor.</p></div>
         </article>
         <article class="card reveal">
-          <div class="card-art art-4"><span class="tag">Perfil no Google · ★★★★★ 5.0</span><span class="big">Confiança imediata.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
-          <div class="card-body"><span class="num">04</span><h3>Presença no Google &amp; Vendas</h3><p>Quem pesquisa sua empresa encontra confiança imediata.</p><a class="btn btn-cream" href="https://wa.me/5551994395047?text=Ol%C3%A1!%20Tenho%20interesse%20em%20*Presen%C3%A7a%20no%20Google%20%26%20Vendas*%20com%20a%20Freedom." target="_blank" rel="noopener">Quero este serviço</a></div>
+          <div class="card-art art-4"><span class="big">Confiança imediata.</span><svg class="waves" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+          <div class="card-body"><span class="num">04</span><h3>Presença no Google &amp; Vendas</h3><p>Quem pesquisa sua empresa encontra confiança imediata.</p></div>
         </article>
       </div>
     </div>
@@ -206,22 +203,12 @@ footer{border-top:1px solid var(--dark-border);padding:2.2rem 0;color:var(--mute
           <p class="fecho">Marcas comuns seguem tendências.</p>
         </article>
         <article class="vs-card vs-freedom reveal">
-          <p class="tag">@ag.freedommkt</p>
-          <div class="vs-mock"><svg viewBox="0 0 120 40" fill="none" aria-hidden="true"><path d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>Freedom</div>
+          <div class="vs-mock"><svg class="logo-wave" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>Freedom</div>
           <p class="tag">Direção Estratégica Freedom</p>
           <blockquote>“Reconhecível em 1 segundo. Feito para posicionar.”</blockquote>
           <p class="fecho">Marcas fortes constroem identidade.</p>
         </article>
       </div>
-      <table class="reveal">
-        <thead><tr><th>Critério</th><th>Arte solta com IA</th><th>Freedom</th></tr></thead>
-        <tbody>
-          <tr><td>Identidade</td><td>Estética genérica</td><td>Paleta, tipografia e tom consistentes</td></tr>
-          <tr><td>Objetivo</td><td>Apenas preencher feed</td><td>Posicionar e conduzir à venda</td></tr>
-          <tr><td>Conexão</td><td>Fria e sem contexto local</td><td>Pensada para a dor real do cliente</td></tr>
-          <tr><td>Resultado</td><td>Curtida passageira</td><td>Autoridade e orçamentos no WhatsApp</td></tr>
-        </tbody>
-      </table>
       <div class="cta-row reveal">
         <a class="btn btn-dark" href="https://wa.me/5551994395047?text=Ol%C3%A1!%20Vi%20o%20comparativo%20no%20site%20e%20quero%20uma%20marca%20que%20n%C3%A3o%20pare%C3%A7a%20gen%C3%A9rica.%20Vamos%20conversar%3F" target="_blank" rel="noopener">Quero uma marca que não pareça genérica</a>
       </div>
@@ -232,15 +219,14 @@ footer{border-top:1px solid var(--dark-border);padding:2.2rem 0;color:var(--mute
       <p class="eyebrow">Atendimento Direto</p>
       <h2>Vamos conversar diretamente sobre <em>a sua marca.</em></h2>
       <p>Sem formulários longos. Fale agora mesmo com nossa equipe pelo WhatsApp.</p>
-      <p class="fone">(51) 9439-5047</p>
       <a class="btn btn-cream" href="https://wa.me/5551994395047?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Freedom%20e%20gostaria%20de%20conversar%20diretamente%20pelo%20WhatsApp." target="_blank" rel="noopener">Iniciar conversa no WhatsApp</a>
     </div>
   </section>
 </main>
 <footer>
   <div class="wrap foot">
-    <svg viewBox="0 0 120 40" fill="none" aria-hidden="true"><path d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>
-    <span>Freedom — Comunicação &amp; Marketing · @ag.freedommkt</span>
+    <svg class="logo-wave" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path class="wave-a" d="M2 14 C 22 2, 38 26, 60 14 S 98 2, 118 14" stroke="currentColor" stroke-width="2"/><path class="wave-b" d="M2 27 C 22 15, 38 39, 60 27 S 98 15, 118 27" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>
+    <span>Freedom — Comunicação &amp; Marketing</span>
   </div>
 </footer>
 <script>
